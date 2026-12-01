@@ -38,6 +38,10 @@ struct UpdateSequenceTests {
             userId: 2, about: "", invite: .chatInvitePublicJoinRequests(.init()), qts: 6)))
         == .qts(6))
     #expect(UpdateSequence.of(.updateChannelTooLong(.init(channelId: 7))) == .channelTooLong(7))
+    let tooLong = TL.UpdateType.updateChannelTooLong(
+      .init(channelId: 7, pts: 100, lastMsgId: 12, lastMsgDate: 1_000))
+    #expect(UpdateSequence.of(tooLong) == .channelTooLong(7))
+    #expect(ChannelUpdateFilter.hintedChannelID(of: tooLong) == 7)
     #expect(
       UpdateSequence.of(.updateUserStatus(.init(userId: 1, status: .userStatusEmpty(.init()))))
         == nil)

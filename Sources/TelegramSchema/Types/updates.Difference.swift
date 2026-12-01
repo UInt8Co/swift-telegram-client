@@ -16,9 +16,9 @@ extension TL.Updates {
   public indirect enum DifferenceType: Equatable, Sendable {
     /// `updates.differenceEmpty#5d75a138 date:int seq:int = updates.Difference`
     case differenceEmpty(TL.Updates.DifferenceEmpty)
-    /// `updates.difference#00f49ca0 new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> state:updates.State = updates.Difference`
+    /// `updates.difference#b78fca40 flags:# topics:flags.0?Vector<ForumTopic> new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> state:updates.State = updates.Difference`
     case difference(TL.Updates.Difference)
-    /// `updates.differenceSlice#a8fb1981 new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> intermediate_state:updates.State = updates.Difference`
+    /// `updates.differenceSlice#07c52f53 flags:# topics:flags.0?Vector<ForumTopic> new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> intermediate_state:updates.State = updates.Difference`
     case differenceSlice(TL.Updates.DifferenceSlice)
     /// `updates.differenceTooLong#4afe8f6d pts:int = updates.Difference`
     case differenceTooLong(TL.Updates.DifferenceTooLong)
@@ -31,9 +31,12 @@ extension TL.Updates {
     public var seq: Int32
   }
 
-  /// TL: `updates.difference#00f49ca0 new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> state:updates.State = updates.Difference`
-  @TLObject(id: 0x00f49ca0)
+  /// TL: `updates.difference#b78fca40 flags:# topics:flags.0?Vector<ForumTopic> new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> state:updates.State = updates.Difference`
+  @TLObject(id: 0xb78fca40)
+  @TLFlagsEquatable
   public struct Difference: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    @TLConditional("flags", bit: 0) public var topics: [TL.ForumTopicType]? = nil
     public var newMessages: [TL.MessageType]
     public var newEncryptedMessages: [TL.EncryptedMessageType]
     public var otherUpdates: [TL.UpdateType]
@@ -42,9 +45,12 @@ extension TL.Updates {
     public var state: TL.Updates.State
   }
 
-  /// TL: `updates.differenceSlice#a8fb1981 new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> intermediate_state:updates.State = updates.Difference`
-  @TLObject(id: 0xa8fb1981)
+  /// TL: `updates.differenceSlice#07c52f53 flags:# topics:flags.0?Vector<ForumTopic> new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> intermediate_state:updates.State = updates.Difference`
+  @TLObject(id: 0x07c52f53)
+  @TLFlagsEquatable
   public struct DifferenceSlice: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    @TLConditional("flags", bit: 0) public var topics: [TL.ForumTopicType]? = nil
     public var newMessages: [TL.MessageType]
     public var newEncryptedMessages: [TL.EncryptedMessageType]
     public var otherUpdates: [TL.UpdateType]

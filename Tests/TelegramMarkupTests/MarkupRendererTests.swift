@@ -264,6 +264,21 @@ import Testing
         """)
   }
 
+  @Test func collapsedBlockQuotesAreExpandable() {
+    let blocks: [TL.PageBlockType] = [
+      .pageBlockBlockquoteBlocks(
+        .init(collapsed: true, blocks: [.pageBlockParagraph(.init(text: plain("Folded")))],
+          caption: plain("Author"))),
+      .pageBlockBlockquoteBlocks(
+        .init(blocks: [.pageBlockParagraph(.init(text: plain("Open")))], caption: .textEmpty(.init()))),
+    ]
+    #expect(
+      MarkupRenderer().render(blocks).markup == """
+        <blockquote expandable><p>Folded</p><cite>Author</cite></blockquote>
+        <blockquote><p>Open</p></blockquote>
+        """)
+  }
+
   @Test func figuresAndTablesKeepCaptionsAndCells() {
     let blocks: [TL.PageBlockType] = [
       .pageBlockPhoto(

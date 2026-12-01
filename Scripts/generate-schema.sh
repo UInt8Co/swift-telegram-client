@@ -9,6 +9,8 @@
 #   Scripts/generate-schema.sh                      # regenerate from Schemas/api.json
 #   Scripts/generate-schema.sh --fetch --layer 229  # re-pin from Telegram's published schema
 #   Scripts/generate-schema.sh --from-mtcute <dir>  # re-pin from an mtcute checkout
+#   Scripts/generate-schema.sh --from-tdlib <telegram_api.tl> --layer 234
+#                                                   # re-pin from TDLib's TL text
 #
 # SWIFT_MTPROTO=<dir> builds the generator from that swift-mtproto checkout
 # instead of the resolved dependency in .build/checkouts — for regenerating
@@ -20,18 +22,23 @@
 # extra tooling. --from-mtcute reads mtcute's packed `{l, e}` layout instead
 # (Scripts/convert-tl-schema.ts, which needs Deno) and takes the layer number
 # from the schema itself — useful when pinning the exact layer another client
-# speaks.
+# speaks. --from-tdlib reads TDLib's `td/generate/scheme/telegram_api.tl`
+# (Scripts/convert-tdlib-schema.ts, also Deno) for a layer TDLib publishes
+# before mtcute does; the TL text carries no layer number, so --layer is
+# required.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 SCHEMA_JSON="https://corefork.telegram.org/schema/json"
 FETCH=0
 MTCUTE=""
+TDLIB=""
 LAYER=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --fetch) FETCH=1; shift ;;
     --from-mtcute) MTCUTE="${2:?--from-mtcute needs a directory}"; shift 2 ;;
+    --from-tdlib) TDLIB="${2:?--from-tdlib needs a telegram_api.tl file}"; shift 2 ;;
     --layer) LAYER="${2:?--layer needs a number}"; shift 2 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
@@ -48,6 +55,12 @@ if [ -n "$MTCUTE" ]; then
   fi
   "$DENO" run --allow-read --allow-write Scripts/convert-tl-schema.ts "$PACKED" Schemas/api.json
   echo "$GOT" > Schemas/latest-layer.txt
+elif [ -n "$TDLIB" ]; then
+  [ -n "$LAYER" ] || { echo "error: --from-tdlib needs --layer <n>" >&2; exit 1; }
+  [ -f "$TDLIB" ] || { echo "error: $TDLIB not found" >&2; exit 1; }
+  DENO="${DENO:-$(command -v deno || echo "$HOME/.deno/bin/deno")}"
+  "$DENO" run --allow-read --allow-write Scripts/convert-tdlib-schema.ts "$TDLIB" Schemas/api.json
+  echo "$LAYER" > Schemas/latest-layer.txt
 elif [ "$FETCH" = 1 ]; then
   # Telegram's published JSON carries no layer number, so pinning one is the
   # caller's statement about what was downloaded.
@@ -63,7 +76,7 @@ echo "==> Generating layer $LATEST_LAYER from Schemas/api.json"
 # resolved dependencies so the emitted code matches the TLCoding runtime that
 # will compile it. SWIFT_MTPROTO overrides the checkout (see the header).
 SWIFT_MTPROTO="${SWIFT_MTPROTO:-.build/checkouts/swift-mtproto}"
-swift build -j 4 --package-path "$SWIFT_MTPROTO" --product mtproto-gen-swift
+swift build -j "${SWIFT_BUILD_JOBS:-4}" --package-path "$SWIFT_MTPROTO" --product mtproto-gen-swift
 TOOL="$(swift build --package-path "$SWIFT_MTPROTO" --product mtproto-gen-swift --show-bin-path)/mtproto-gen-swift"
 
 SCRATCH="$(mktemp -d)"

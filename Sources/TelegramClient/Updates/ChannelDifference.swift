@@ -8,6 +8,9 @@ public struct ChannelDifferenceBatch: Equatable, Sendable {
   public var updates: [TL.UpdateType]
   public var users: [TL.UserType]
   public var chats: [TL.ChatType]
+  /// The forum topics the difference's messages belong to, as the server sent
+  /// them alongside (layer 234); empty when it sent none.
+  public var topics: [TL.ForumTopicType]
   /// The `pts` to resume from, or nil when the server named none and it has to
   /// be read back with `channels.getFullChannel`.
   public var pts: Int32?
@@ -23,13 +26,15 @@ public struct ChannelDifferenceBatch: Equatable, Sendable {
   public var topMessageID: Int32?
 
   public init(
-    updates: [TL.UpdateType], users: [TL.UserType], chats: [TL.ChatType], pts: Int32?,
+    updates: [TL.UpdateType], users: [TL.UserType], chats: [TL.ChatType],
+    topics: [TL.ForumTopicType] = [], pts: Int32?,
     isFinal: Bool, timeout: Int32? = nil, skippedGap: Bool = false,
     topMessageID: Int32? = nil
   ) {
     self.updates = updates
     self.users = users
     self.chats = chats
+    self.topics = topics
     self.pts = pts
     self.isFinal = isFinal
     self.timeout = timeout
@@ -53,7 +58,8 @@ public enum ChannelDifferenceDecoder {
     case .channelDifference(let difference):
       return ChannelDifferenceBatch(
         updates: messageUpdates(difference.newMessages) + difference.otherUpdates,
-        users: difference.users, chats: difference.chats, pts: difference.pts,
+        users: difference.users, chats: difference.chats, topics: difference.topics ?? [],
+        pts: difference.pts,
         isFinal: difference.final, timeout: difference.timeout)
     case .channelDifferenceTooLong(let tooLong):
       // The dialog carries the channel's current position; without it the
@@ -66,7 +72,7 @@ public enum ChannelDifferenceDecoder {
       }
       return ChannelDifferenceBatch(
         updates: messageUpdates(tooLong.messages), users: tooLong.users,
-        chats: tooLong.chats, pts: pts, isFinal: tooLong.final, timeout: tooLong.timeout,
+        chats: tooLong.chats, topics: tooLong.topics ?? [], pts: pts, isFinal: tooLong.final, timeout: tooLong.timeout,
         skippedGap: true, topMessageID: topMessageID)
     }
   }

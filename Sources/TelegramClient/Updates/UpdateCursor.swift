@@ -24,16 +24,20 @@ public struct DifferenceBatch: Equatable, Sendable {
   public var updates: [TL.UpdateType]
   public var users: [TL.UserType]
   public var chats: [TL.ChatType]
+  /// The forum topics the difference's messages belong to, as the server sent
+  /// them alongside (layer 234); empty when it sent none.
+  public var topics: [TL.ForumTopicType]
   public var cursor: UpdateCursor
   public var hasMore: Bool
 
   public init(
     updates: [TL.UpdateType], users: [TL.UserType], chats: [TL.ChatType],
-    cursor: UpdateCursor, hasMore: Bool
+    topics: [TL.ForumTopicType] = [], cursor: UpdateCursor, hasMore: Bool
   ) {
     self.updates = updates
     self.users = users
     self.chats = chats
+    self.topics = topics
     self.cursor = cursor
     self.hasMore = hasMore
   }
@@ -54,12 +58,12 @@ public enum DifferenceDecoder {
     case .difference(let result):
       return batch(
         messages: result.newMessages, updates: result.otherUpdates,
-        users: result.users, chats: result.chats,
+        users: result.users, chats: result.chats, topics: result.topics ?? [],
         cursor: UpdateCursor(result.state), hasMore: false)
     case .differenceSlice(let result):
       return batch(
         messages: result.newMessages, updates: result.otherUpdates,
-        users: result.users, chats: result.chats,
+        users: result.users, chats: result.chats, topics: result.topics ?? [],
         cursor: UpdateCursor(result.intermediateState), hasMore: true)
     case .differenceTooLong:
       throw TelegramClientError.historyTooLong(sourceDescription)
@@ -68,7 +72,7 @@ public enum DifferenceDecoder {
 
   private static func batch(
     messages: [TL.MessageType], updates: [TL.UpdateType], users: [TL.UserType],
-    chats: [TL.ChatType], cursor: UpdateCursor, hasMore: Bool
+    chats: [TL.ChatType], topics: [TL.ForumTopicType], cursor: UpdateCursor, hasMore: Bool
   ) -> DifferenceBatch {
     let messageUpdates = messages.map { message in
       if case .peerChannel = peer(of: message) {
@@ -79,7 +83,7 @@ public enum DifferenceDecoder {
         TL.UpdateNewMessage(message: message, pts: 0, ptsCount: 0))
     }
     return DifferenceBatch(
-      updates: messageUpdates + updates, users: users, chats: chats,
+      updates: messageUpdates + updates, users: users, chats: chats, topics: topics,
       cursor: cursor, hasMore: hasMore)
   }
 

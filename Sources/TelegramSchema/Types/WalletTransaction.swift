@@ -11,7 +11,7 @@ import MTProtoBaseSchema
 
 extension TL {
 
-  /// TL: `walletTransaction#952dc143 flags:# incoming:flags.0?true gasless:flags.1?true failed:flags.2?true key_change:flags.5?true comment_encrypted:flags.6?true id:string amount:long fee:long date:int peer:WalletTransactionPeer comment:flags.3?string tx_hash:flags.4?string nft:flags.7?wallet.NftItem = WalletTransaction`
+  /// TL: `walletTransaction#952dc143 flags:# incoming:flags.0?true gasless:flags.1?true failed:flags.2?true key_change:flags.5?true comment_encrypted:flags.6?true suspected_spam:flags.8?true id:string amount:long fee:long date:int peer:WalletTransactionPeer comment:flags.3?string tx_hash:flags.4?string nft:flags.7?wallet.NftItem = WalletTransaction`
   @TLObject(id: 0x952dc143)
   @TLFlagsEquatable
   public struct WalletTransaction: Equatable, Sendable {
@@ -21,6 +21,7 @@ extension TL {
     @TLConditional("flags", bit: 2) public var failed: Bool = false
     @TLConditional("flags", bit: 5) public var keyChange: Bool = false
     @TLConditional("flags", bit: 6) public var commentEncrypted: Bool = false
+    @TLConditional("flags", bit: 8) public var suspectedSpam: Bool = false
     public var id: String
     public var amount: Int64
     public var fee: Int64

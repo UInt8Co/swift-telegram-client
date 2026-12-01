@@ -183,5 +183,9 @@ extension TLClient {
     public func removeUsername(bot: TL.InputUserType, username: String) async throws -> Bool {
       try await client.invoke(TL.Bots.RemoveUsername(bot: bot, username: username))
     }
+    /// TL: `bots.setBotSettings#7cc0c0ca flags:# bot:flags.0?InputUser inline_mode:flags.1?Bool inline_placeholder:flags.2?string inline_geo:flags.3?Bool inline_feedback:flags.4?int nochats:flags.5?Bool chat_history:flags.6?Bool business:flags.7?Bool can_manage_bots:flags.8?Bool guestchat:flags.9?Bool guard:flags.10?Bool forum_view:flags.11?Bool forum_can_manage_topics:flags.12?Bool forum_sidebar:flags.13?Bool bot_to_bot_communication_mode:flags.14?Bool callback_mode:flags.15?string = User`
+    public func setBotSettings(bot: TL.InputUserType? = nil, inlineMode: Bool? = nil, inlinePlaceholder: String? = nil, inlineGeo: Bool? = nil, inlineFeedback: Int32? = nil, nochats: Bool? = nil, chatHistory: Bool? = nil, business: Bool? = nil, canManageBots: Bool? = nil, guestchat: Bool? = nil, `guard`: Bool? = nil, forumView: Bool? = nil, forumCanManageTopics: Bool? = nil, forumSidebar: Bool? = nil, botToBotCommunicationMode: Bool? = nil, callbackMode: String? = nil) async throws -> TL.UserType {
+      try await client.invoke(TL.Bots.SetBotSettings(bot: bot, inlineMode: inlineMode, inlinePlaceholder: inlinePlaceholder, inlineGeo: inlineGeo, inlineFeedback: inlineFeedback, nochats: nochats, chatHistory: chatHistory, business: business, canManageBots: canManageBots, guestchat: guestchat, guard: `guard`, forumView: forumView, forumCanManageTopics: forumCanManageTopics, forumSidebar: forumSidebar, botToBotCommunicationMode: botToBotCommunicationMode, callbackMode: callbackMode))
+    }
   }
 }

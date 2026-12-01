@@ -12,7 +12,7 @@ import MTProtoBaseSchema
 
 extension TL.Payments {
 
-  /// TL: `payments.getResaleStarGifts#7a5fa236 flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true for_craft:flags.4?true stars_only:flags.5?true attributes_hash:flags.0?long gift_id:long attributes:flags.3?Vector<StarGiftAttributeId> offset:string limit:int = payments.ResaleStarGifts`
+  /// TL: `payments.getResaleStarGifts#7a5fa236 flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true for_craft:flags.4?true stars_only:flags.5?true ton_only:flags.6?true fragment_only:flags.7?true attributes_hash:flags.0?long gift_id:long attributes:flags.3?Vector<StarGiftAttributeId> offset:string limit:int = payments.ResaleStarGifts`
   @TLObject(id: 0x7a5fa236, returning: TL.Payments.ResaleStarGifts.self)
   @TLFlagsEquatable
   public struct GetResaleStarGifts: Equatable, Sendable {
@@ -24,6 +24,8 @@ extension TL.Payments {
     @TLConditional("flags", bit: 2) public var sortByNum: Bool = false
     @TLConditional("flags", bit: 4) public var forCraft: Bool = false
     @TLConditional("flags", bit: 5) public var starsOnly: Bool = false
+    @TLConditional("flags", bit: 6) public var tonOnly: Bool = false
+    @TLConditional("flags", bit: 7) public var fragmentOnly: Bool = false
     @TLConditional("flags", bit: 0) public var attributesHash: Int64? = nil
     public var giftId: Int64
     @TLConditional("flags", bit: 3) public var attributes: [TL.StarGiftAttributeIdType]? = nil

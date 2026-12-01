@@ -11,12 +11,13 @@ import MTProtoBaseSchema
 
 extension TL.Messages {
 
-  /// TL: `messages.forumTopics#367617d3 flags:# order_by_create_date:flags.0?true count:int topics:Vector<ForumTopic> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> pts:int = messages.ForumTopics`
-  @TLObject(id: 0x367617d3)
+  /// TL: `messages.forumTopics#a9ce6e95 flags:# order_by_create_date:flags.0?true top_icons:flags.1?Vector<long> count:int topics:Vector<ForumTopic> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> pts:int = messages.ForumTopics`
+  @TLObject(id: 0xa9ce6e95)
   @TLFlagsEquatable
   public struct ForumTopics: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
     @TLConditional("flags", bit: 0) public var orderByCreateDate: Bool = false
+    @TLConditional("flags", bit: 1) public var topIcons: [Int64]? = nil
     public var count: Int32
     public var topics: [TL.ForumTopicType]
     public var messages: [TL.MessageType]

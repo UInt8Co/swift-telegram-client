@@ -12,8 +12,8 @@ import MTProtoBaseSchema
 
 extension TL.Messages {
 
-  /// TL: `messages.getForumTopics#3ba47bff flags:# peer:InputPeer q:flags.0?string offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics`
-  @TLObject(id: 0x3ba47bff, returning: TL.Messages.ForumTopics.self)
+  /// TL: `messages.getForumTopics#c68c219a flags:# peer:InputPeer q:flags.0?string icon_emoji_id:flags.1?long closed:flags.2?Bool offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics`
+  @TLObject(id: 0xc68c219a, returning: TL.Messages.ForumTopics.self)
   @TLFlagsEquatable
   public struct GetForumTopics: Equatable, Sendable {
     public static var tlMethodName: String {
@@ -22,6 +22,8 @@ extension TL.Messages {
     @TLFlags public var flags: UInt32 = 0
     public var peer: TL.InputPeerType
     @TLConditional("flags", bit: 0) public var q: String? = nil
+    @TLConditional("flags", bit: 1) public var iconEmojiId: Int64? = nil
+    @TLConditional("flags", bit: 2) public var closed: Bool? = nil
     public var offsetDate: Int32
     public var offsetId: Int32
     public var offsetTopic: Int32

@@ -11,7 +11,7 @@ import MTProtoBaseSchema
 
 extension TL {
 
-  /// The TL type `MessageAction` (72 constructors).
+  /// The TL type `MessageAction` (74 constructors).
   @TLType
   public indirect enum MessageActionType: Equatable, Sendable {
     /// `messageActionEmpty#b6aef7b0 = MessageAction`
@@ -152,12 +152,16 @@ extension TL {
     case messageActionChangeCommunity(TL.MessageActionChangeCommunity)
     /// `messageActionChatJoinedViaCommunity#4a8bfe80 community_id:long = MessageAction`
     case messageActionChatJoinedViaCommunity(TL.MessageActionChatJoinedViaCommunity)
-    /// `messageActionGramTransfer#9329ea33 flags:# comment_encrypted:flags.1?true amount:long peer_address:string transaction_id:string comment:flags.0?string = MessageAction`
+    /// `messageActionGramTransfer#34f87469 flags:# comment_encrypted:flags.1?true amount:long peer_address:string transaction_id:string comment:flags.0?string onramp_provider_name:flags.2?string = MessageAction`
     case messageActionGramTransfer(TL.MessageActionGramTransfer)
     /// `messageActionWalletTonConnectRequest#69b8c4bf flags:# accepted:flags.2?true declined:flags.3?true session_id:long expires:int topic:flags.0?string trace_id:flags.1?string dapp_name:flags.4?string = MessageAction`
     case messageActionWalletTonConnectRequest(TL.MessageActionWalletTonConnectRequest)
     /// `messageActionNoPaidMessagesTokenUsed#c1d2f1c6 = MessageAction`
     case messageActionNoPaidMessagesTokenUsed(TL.MessageActionNoPaidMessagesTokenUsed)
+    /// `messageActionStarGiftOnchainOffer#444a6568 flags:# accepted:flags.0?true declined:flags.1?true cancelled:flags.2?true expired:flags.3?true settled:flags.6?true buyer:flags.7?true cancelling:flags.8?true offer_id:long gift:StarGift amount:long fee_bps:int expires_at:int offer_address:string buyer_refund:flags.4?long fine:flags.5?long = MessageAction`
+    case messageActionStarGiftOnchainOffer(TL.MessageActionStarGiftOnchainOffer)
+    /// `messageActionBotInvite#e509b17b inviter_id:long = MessageAction`
+    case messageActionBotInvite(TL.MessageActionBotInvite)
   }
 
   /// TL: `messageActionEmpty#b6aef7b0 = MessageAction`
@@ -755,8 +759,8 @@ extension TL {
     public var communityId: Int64
   }
 
-  /// TL: `messageActionGramTransfer#9329ea33 flags:# comment_encrypted:flags.1?true amount:long peer_address:string transaction_id:string comment:flags.0?string = MessageAction`
-  @TLObject(id: 0x9329ea33)
+  /// TL: `messageActionGramTransfer#34f87469 flags:# comment_encrypted:flags.1?true amount:long peer_address:string transaction_id:string comment:flags.0?string onramp_provider_name:flags.2?string = MessageAction`
+  @TLObject(id: 0x34f87469)
   @TLFlagsEquatable
   public struct MessageActionGramTransfer: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
@@ -765,6 +769,7 @@ extension TL {
     public var peerAddress: String
     public var transactionId: String
     @TLConditional("flags", bit: 0) public var comment: String? = nil
+    @TLConditional("flags", bit: 2) public var onrampProviderName: String? = nil
   }
 
   /// TL: `messageActionWalletTonConnectRequest#69b8c4bf flags:# accepted:flags.2?true declined:flags.3?true session_id:long expires:int topic:flags.0?string trace_id:flags.1?string dapp_name:flags.4?string = MessageAction`
@@ -784,5 +789,33 @@ extension TL {
   /// TL: `messageActionNoPaidMessagesTokenUsed#c1d2f1c6 = MessageAction`
   @TLObject(id: 0xc1d2f1c6)
   public struct MessageActionNoPaidMessagesTokenUsed: Equatable, Sendable {
+  }
+
+  /// TL: `messageActionStarGiftOnchainOffer#444a6568 flags:# accepted:flags.0?true declined:flags.1?true cancelled:flags.2?true expired:flags.3?true settled:flags.6?true buyer:flags.7?true cancelling:flags.8?true offer_id:long gift:StarGift amount:long fee_bps:int expires_at:int offer_address:string buyer_refund:flags.4?long fine:flags.5?long = MessageAction`
+  @TLObject(id: 0x444a6568)
+  @TLFlagsEquatable
+  public struct MessageActionStarGiftOnchainOffer: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    @TLConditional("flags", bit: 0) public var accepted: Bool = false
+    @TLConditional("flags", bit: 1) public var declined: Bool = false
+    @TLConditional("flags", bit: 2) public var cancelled: Bool = false
+    @TLConditional("flags", bit: 3) public var expired: Bool = false
+    @TLConditional("flags", bit: 6) public var settled: Bool = false
+    @TLConditional("flags", bit: 7) public var buyer: Bool = false
+    @TLConditional("flags", bit: 8) public var cancelling: Bool = false
+    public var offerId: Int64
+    public var gift: TL.StarGiftType
+    public var amount: Int64
+    public var feeBps: Int32
+    public var expiresAt: Int32
+    public var offerAddress: String
+    @TLConditional("flags", bit: 4) public var buyerRefund: Int64? = nil
+    @TLConditional("flags", bit: 5) public var fine: Int64? = nil
+  }
+
+  /// TL: `messageActionBotInvite#e509b17b inviter_id:long = MessageAction`
+  @TLObject(id: 0xe509b17b)
+  public struct MessageActionBotInvite: Equatable, Sendable {
+    public var inviterId: Int64
   }
 }

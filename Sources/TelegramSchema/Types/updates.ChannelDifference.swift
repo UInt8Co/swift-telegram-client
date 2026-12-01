@@ -16,9 +16,9 @@ extension TL.Updates {
   public indirect enum ChannelDifferenceType: Equatable, Sendable {
     /// `updates.channelDifferenceEmpty#3e11affb flags:# final:flags.0?true pts:int timeout:flags.1?int = updates.ChannelDifference`
     case channelDifferenceEmpty(TL.Updates.ChannelDifferenceEmpty)
-    /// `updates.channelDifferenceTooLong#a4bcc6fe flags:# final:flags.0?true timeout:flags.1?int dialog:Dialog messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference`
+    /// `updates.channelDifferenceTooLong#15b37781 flags:# final:flags.0?true timeout:flags.1?int topics:flags.2?Vector<ForumTopic> dialog:Dialog messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference`
     case channelDifferenceTooLong(TL.Updates.ChannelDifferenceTooLong)
-    /// `updates.channelDifference#2064674e flags:# final:flags.0?true pts:int timeout:flags.1?int new_messages:Vector<Message> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference`
+    /// `updates.channelDifference#d29de13d flags:# final:flags.0?true pts:int timeout:flags.1?int topics:flags.2?Vector<ForumTopic> new_messages:Vector<Message> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference`
     case channelDifference(TL.Updates.ChannelDifference)
   }
 
@@ -32,27 +32,29 @@ extension TL.Updates {
     @TLConditional("flags", bit: 1) public var timeout: Int32? = nil
   }
 
-  /// TL: `updates.channelDifferenceTooLong#a4bcc6fe flags:# final:flags.0?true timeout:flags.1?int dialog:Dialog messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference`
-  @TLObject(id: 0xa4bcc6fe)
+  /// TL: `updates.channelDifferenceTooLong#15b37781 flags:# final:flags.0?true timeout:flags.1?int topics:flags.2?Vector<ForumTopic> dialog:Dialog messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference`
+  @TLObject(id: 0x15b37781)
   @TLFlagsEquatable
   public struct ChannelDifferenceTooLong: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
     @TLConditional("flags", bit: 0) public var final: Bool = false
     @TLConditional("flags", bit: 1) public var timeout: Int32? = nil
+    @TLConditional("flags", bit: 2) public var topics: [TL.ForumTopicType]? = nil
     public var dialog: TL.DialogType
     public var messages: [TL.MessageType]
     public var chats: [TL.ChatType]
     public var users: [TL.UserType]
   }
 
-  /// TL: `updates.channelDifference#2064674e flags:# final:flags.0?true pts:int timeout:flags.1?int new_messages:Vector<Message> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference`
-  @TLObject(id: 0x2064674e)
+  /// TL: `updates.channelDifference#d29de13d flags:# final:flags.0?true pts:int timeout:flags.1?int topics:flags.2?Vector<ForumTopic> new_messages:Vector<Message> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference`
+  @TLObject(id: 0xd29de13d)
   @TLFlagsEquatable
   public struct ChannelDifference: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
     @TLConditional("flags", bit: 0) public var final: Bool = false
     public var pts: Int32
     @TLConditional("flags", bit: 1) public var timeout: Int32? = nil
+    @TLConditional("flags", bit: 2) public var topics: [TL.ForumTopicType]? = nil
     public var newMessages: [TL.MessageType]
     public var otherUpdates: [TL.UpdateType]
     public var chats: [TL.ChatType]

@@ -62,7 +62,7 @@ extension TL {
     case updateWebPage(TL.UpdateWebPage)
     /// `updateReadMessagesContents#f8227181 flags:# messages:Vector<int> pts:int pts_count:int date:flags.0?int = Update`
     case updateReadMessagesContents(TL.UpdateReadMessagesContents)
-    /// `updateChannelTooLong#108d941f flags:# channel_id:long pts:flags.0?int = Update`
+    /// `updateChannelTooLong#0f4e4e5a flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int = Update`
     case updateChannelTooLong(TL.UpdateChannelTooLong)
     /// `updateChannel#635b4c09 channel_id:long = Update`
     case updateChannel(TL.UpdateChannel)
@@ -572,13 +572,15 @@ extension TL {
     @TLConditional("flags", bit: 0) public var date: Int32? = nil
   }
 
-  /// TL: `updateChannelTooLong#108d941f flags:# channel_id:long pts:flags.0?int = Update`
-  @TLObject(id: 0x108d941f)
+  /// TL: `updateChannelTooLong#0f4e4e5a flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int = Update`
+  @TLObject(id: 0x0f4e4e5a)
   @TLFlagsEquatable
   public struct UpdateChannelTooLong: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
     public var channelId: Int64
     @TLConditional("flags", bit: 0) public var pts: Int32? = nil
+    @TLConditional("flags", bit: 1) public var lastMsgId: Int32? = nil
+    @TLConditional("flags", bit: 1) public var lastMsgDate: Int32? = nil
   }
 
   /// TL: `updateChannel#635b4c09 channel_id:long = Update`

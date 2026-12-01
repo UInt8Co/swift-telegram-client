@@ -144,6 +144,23 @@ import Testing
     #expect(secondMessage.id == 3)
   }
 
+  @Test("a difference hands on the forum topics the server sent with it")
+  func carriesForumTopics() {
+    let topic = TL.ForumTopicType.forumTopicDeleted(.init(id: 5))
+    let batch = ChannelDifferenceDecoder.decode(
+      .channelDifference(
+        TL.Updates.ChannelDifference(
+          pts: 123, topics: [topic], newMessages: [Self.post(1)], otherUpdates: [],
+          chats: [], users: [])))
+    #expect(batch.topics == [topic])
+    let tooLong = ChannelDifferenceDecoder.decode(
+      .channelDifferenceTooLong(
+        TL.Updates.ChannelDifferenceTooLong(
+          topics: [topic], dialog: Self.dialog(pts: 130), messages: [], chats: [], users: [])))
+    #expect(tooLong.topics == [topic])
+    #expect(tooLong.skippedGap)
+  }
+
   @Test("only invalid or empty client timestamps reject the stored position")
   func recognisesRejectedTimestamps() {
     for message in [

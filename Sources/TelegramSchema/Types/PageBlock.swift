@@ -90,7 +90,7 @@ extension TL {
     case pageBlockThinking(TL.PageBlockThinking)
     /// `inputPageBlockMap#574b617f geo:InputGeoPoint zoom:int w:int h:int caption:PageCaption = PageBlock`
     case inputPageBlockMap(TL.InputPageBlockMap)
-    /// `pageBlockBlockquoteBlocks#0e6e47c4 blocks:Vector<PageBlock> caption:RichText = PageBlock`
+    /// `pageBlockBlockquoteBlocks#2613f896 flags:# collapsed:flags.0?true blocks:Vector<PageBlock> caption:RichText = PageBlock`
     case pageBlockBlockquoteBlocks(TL.PageBlockBlockquoteBlocks)
     /// `pageBlockButtonRow#6d640318 flags:# align_left:flags.0?true align_center:flags.1?true align_right:flags.2?true buttons:Vector<PageButton> = PageBlock`
     case pageBlockButtonRow(TL.PageBlockButtonRow)
@@ -385,9 +385,12 @@ extension TL {
     public var caption: TL.PageCaption
   }
 
-  /// TL: `pageBlockBlockquoteBlocks#0e6e47c4 blocks:Vector<PageBlock> caption:RichText = PageBlock`
-  @TLObject(id: 0x0e6e47c4)
+  /// TL: `pageBlockBlockquoteBlocks#2613f896 flags:# collapsed:flags.0?true blocks:Vector<PageBlock> caption:RichText = PageBlock`
+  @TLObject(id: 0x2613f896)
+  @TLFlagsEquatable
   public struct PageBlockBlockquoteBlocks: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    @TLConditional("flags", bit: 0) public var collapsed: Bool = false
     public var blocks: [TL.PageBlockType]
     public var caption: TL.RichTextType
   }

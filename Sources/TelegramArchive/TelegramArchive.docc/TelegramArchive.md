@@ -37,7 +37,15 @@ the JSON views. These formats and ordering rules are compatibility contracts.
 layer-232 successors only added optional fields: `channel`, `channelFull`,
 `inputReplyToMessage`, `messageReplyHeader`, `userFull`, and `wallet.nftItem`.
 Layer 233 retains those constructor IDs and layouts; its new user and channel
-sidebar flags require no additional substitutions.
+sidebar flags require no additional substitutions. Layer 234 retains them too
+and adds ten layer-233 layouts whose successors only added optional fields:
+`communityFull`, `draftMessage`, `draftMessageEmpty`,
+`messageActionGramTransfer`, `messages.forumTopics`, `peerSettings`,
+`starGiftUnique`, `updateChannelTooLong`, `updates.channelDifference`, and
+`updates.channelDifferenceTooLong`. Its `pageBlockBlockquoteBlocks`,
+`messages.dialogs`, `messages.dialogsSlice`, `messages.peerDialogs`,
+`updates.difference`, and `updates.differenceSlice` gained a flags word, which
+changes their layout, so layer-233 bytes holding them do not decode.
 Only words rejected by the TL reader as constructors are substituted; matching
 integer values inside ordinary fields are unchanged. The original bytes are
 never rewritten. Unknown layouts still throw; this is not a general decoder

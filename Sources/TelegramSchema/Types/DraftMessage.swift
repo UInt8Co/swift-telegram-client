@@ -14,22 +14,23 @@ extension TL {
   /// The TL type `DraftMessage` (2 constructors).
   @TLType
   public indirect enum DraftMessageType: Equatable, Sendable {
-    /// `draftMessageEmpty#1b0c841a flags:# date:flags.0?int = DraftMessage`
+    /// `draftMessageEmpty#22c44bc8 flags:# date:flags.0?int ai_style:flags.1?InputAiComposeStyle = DraftMessage`
     case draftMessageEmpty(TL.DraftMessageEmpty)
-    /// `draftMessage#60fe3294 flags:# no_webpage:flags.1?true invert_media:flags.6?true reply_to:flags.4?InputReplyTo message:string entities:flags.3?Vector<MessageEntity> media:flags.5?InputMedia date:int effect:flags.7?long suggested_post:flags.8?SuggestedPost rich_message:flags.9?RichMessage = DraftMessage`
+    /// `draftMessage#9cb1d4fa flags:# no_webpage:flags.1?true invert_media:flags.6?true reply_to:flags.4?InputReplyTo message:string entities:flags.3?Vector<MessageEntity> media:flags.5?InputMedia date:int effect:flags.7?long suggested_post:flags.8?SuggestedPost rich_message:flags.9?RichMessage ai_style:flags.10?InputAiComposeStyle = DraftMessage`
     case draftMessage(TL.DraftMessage)
   }
 
-  /// TL: `draftMessageEmpty#1b0c841a flags:# date:flags.0?int = DraftMessage`
-  @TLObject(id: 0x1b0c841a)
+  /// TL: `draftMessageEmpty#22c44bc8 flags:# date:flags.0?int ai_style:flags.1?InputAiComposeStyle = DraftMessage`
+  @TLObject(id: 0x22c44bc8)
   @TLFlagsEquatable
   public struct DraftMessageEmpty: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
     @TLConditional("flags", bit: 0) public var date: Int32? = nil
+    @TLConditional("flags", bit: 1) public var aiStyle: TL.InputAiComposeStyle? = nil
   }
 
-  /// TL: `draftMessage#60fe3294 flags:# no_webpage:flags.1?true invert_media:flags.6?true reply_to:flags.4?InputReplyTo message:string entities:flags.3?Vector<MessageEntity> media:flags.5?InputMedia date:int effect:flags.7?long suggested_post:flags.8?SuggestedPost rich_message:flags.9?RichMessage = DraftMessage`
-  @TLObject(id: 0x60fe3294)
+  /// TL: `draftMessage#9cb1d4fa flags:# no_webpage:flags.1?true invert_media:flags.6?true reply_to:flags.4?InputReplyTo message:string entities:flags.3?Vector<MessageEntity> media:flags.5?InputMedia date:int effect:flags.7?long suggested_post:flags.8?SuggestedPost rich_message:flags.9?RichMessage ai_style:flags.10?InputAiComposeStyle = DraftMessage`
+  @TLObject(id: 0x9cb1d4fa)
   @TLFlagsEquatable
   public struct DraftMessage: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
@@ -43,5 +44,6 @@ extension TL {
     @TLConditional("flags", bit: 7) public var effect: Int64? = nil
     @TLConditional("flags", bit: 8) public var suggestedPost: TL.SuggestedPost? = nil
     @TLConditional("flags", bit: 9) public var richMessage: TL.RichMessage? = nil
+    @TLConditional("flags", bit: 10) public var aiStyle: TL.InputAiComposeStyle? = nil
   }
 }

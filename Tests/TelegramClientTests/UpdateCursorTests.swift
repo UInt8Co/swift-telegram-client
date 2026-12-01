@@ -29,6 +29,25 @@ import Testing
     #expect(update.message == message)
   }
 
+  @Test func differenceCarriesItsForumTopics() throws {
+    let topic = TL.ForumTopicType.forumTopicDeleted(.init(id: 5))
+    let state = TL.Updates.State(pts: 20, qts: 2, date: 101, seq: 3, unreadCount: 0)
+    let decoded = try DifferenceDecoder.decode(
+      .difference(
+        TL.Updates.Difference(
+          topics: [topic], newMessages: [], newEncryptedMessages: [], otherUpdates: [],
+          chats: [], users: [], state: state)),
+      from: .beginning, sourceDescription: "@source")
+    #expect(decoded.topics == [topic])
+    let withoutTopics = try DifferenceDecoder.decode(
+      .differenceSlice(
+        TL.Updates.DifferenceSlice(
+          newMessages: [], newEncryptedMessages: [], otherUpdates: [],
+          chats: [], users: [], intermediateState: state)),
+      from: .beginning, sourceDescription: "@source")
+    #expect(withoutTopics.topics.isEmpty)
+  }
+
   @Test func emptyDifferenceKeepsPtsAndQts() throws {
     let cursor = UpdateCursor(pts: 9, qts: 8, date: 7, seq: 6)
     let decoded = try DifferenceDecoder.decode(

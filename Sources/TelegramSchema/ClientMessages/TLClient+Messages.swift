@@ -943,9 +943,9 @@ extension TLClient {
     public func toggleSuggestedPostApproval(reject: Bool = false, peer: TL.InputPeerType, msgId: Int32, scheduleDate: Int32? = nil, rejectComment: String? = nil) async throws -> TL.UpdatesType {
       try await client.invoke(TL.Messages.ToggleSuggestedPostApproval(reject: reject, peer: peer, msgId: msgId, scheduleDate: scheduleDate, rejectComment: rejectComment))
     }
-    /// TL: `messages.getForumTopics#3ba47bff flags:# peer:InputPeer q:flags.0?string offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics`
-    public func getForumTopics(peer: TL.InputPeerType, q: String? = nil, offsetDate: Int32, offsetId: Int32, offsetTopic: Int32, limit: Int32) async throws -> TL.Messages.ForumTopics {
-      try await client.invoke(TL.Messages.GetForumTopics(peer: peer, q: q, offsetDate: offsetDate, offsetId: offsetId, offsetTopic: offsetTopic, limit: limit))
+    /// TL: `messages.getForumTopics#c68c219a flags:# peer:InputPeer q:flags.0?string icon_emoji_id:flags.1?long closed:flags.2?Bool offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics`
+    public func getForumTopics(peer: TL.InputPeerType, q: String? = nil, iconEmojiId: Int64? = nil, closed: Bool? = nil, offsetDate: Int32, offsetId: Int32, offsetTopic: Int32, limit: Int32) async throws -> TL.Messages.ForumTopics {
+      try await client.invoke(TL.Messages.GetForumTopics(peer: peer, q: q, iconEmojiId: iconEmojiId, closed: closed, offsetDate: offsetDate, offsetId: offsetId, offsetTopic: offsetTopic, limit: limit))
     }
     /// TL: `messages.getForumTopicsByID#af0a4a08 peer:InputPeer topics:Vector<int> = messages.ForumTopics`
     public func getForumTopicsByID(peer: TL.InputPeerType, topics: [Int32]) async throws -> TL.Messages.ForumTopics {
@@ -1098,6 +1098,14 @@ extension TLClient {
     /// TL: `messages.getTranscriptionLangs#ba6cd9aa flags:# peer:flags.0?InputPeer = Vector<string>`
     public func getTranscriptionLangs(peer: TL.InputPeerType? = nil) async throws -> [String] {
       try await client.invoke(TL.Messages.GetTranscriptionLangs(peer: peer))
+    }
+    /// TL: `messages.inviteUsersToBot#1db7effb bot:InputUser users:Vector<InputUser> = Bool`
+    public func inviteUsersToBot(bot: TL.InputUserType, users: [TL.InputUserType]) async throws -> Bool {
+      try await client.invoke(TL.Messages.InviteUsersToBot(bot: bot, users: users))
+    }
+    /// TL: `messages.getTranscriptionModels#081f6321 version:int = Vector<TranscriptionModel>`
+    public func getTranscriptionModels(version: Int32) async throws -> [TL.TranscriptionModel] {
+      try await client.invoke(TL.Messages.GetTranscriptionModels(version: version))
     }
   }
 }

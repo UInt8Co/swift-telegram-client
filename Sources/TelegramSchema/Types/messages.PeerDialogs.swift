@@ -11,9 +11,12 @@ import MTProtoBaseSchema
 
 extension TL.Messages {
 
-  /// TL: `messages.peerDialogs#3371c354 dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> state:updates.State = messages.PeerDialogs`
-  @TLObject(id: 0x3371c354)
+  /// TL: `messages.peerDialogs#a749f3e5 flags:# topics:flags.0?Vector<ForumTopic> dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> state:updates.State = messages.PeerDialogs`
+  @TLObject(id: 0xa749f3e5)
+  @TLFlagsEquatable
   public struct PeerDialogs: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    @TLConditional("flags", bit: 0) public var topics: [TL.ForumTopicType]? = nil
     public var dialogs: [TL.DialogType]
     public var messages: [TL.MessageType]
     public var chats: [TL.ChatType]

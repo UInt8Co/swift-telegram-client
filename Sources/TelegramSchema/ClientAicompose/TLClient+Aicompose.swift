@@ -51,5 +51,9 @@ extension TLClient {
     public func getToneExample(tone: TL.InputAiComposeToneType, num: Int32) async throws -> TL.AiComposeToneExample {
       try await client.invoke(TL.Aicompose.GetToneExample(tone: tone, num: num))
     }
+    /// TL: `aicompose.setChatStyle#5d9939c0 flags:# peer:InputPeer style:flags.0?InputAiComposeStyle = Bool`
+    public func setChatStyle(peer: TL.InputPeerType, style: TL.InputAiComposeStyle? = nil) async throws -> Bool {
+      try await client.invoke(TL.Aicompose.SetChatStyle(peer: peer, style: style))
+    }
   }
 }

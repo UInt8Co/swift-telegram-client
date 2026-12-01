@@ -215,9 +215,9 @@ extension TLClient {
     public func canPurchaseStore(purpose: TL.InputStorePaymentPurposeType) async throws -> Bool {
       try await client.invoke(TL.Payments.CanPurchaseStore(purpose: purpose))
     }
-    /// TL: `payments.getResaleStarGifts#7a5fa236 flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true for_craft:flags.4?true stars_only:flags.5?true attributes_hash:flags.0?long gift_id:long attributes:flags.3?Vector<StarGiftAttributeId> offset:string limit:int = payments.ResaleStarGifts`
-    public func getResaleStarGifts(sortByPrice: Bool = false, sortByNum: Bool = false, forCraft: Bool = false, starsOnly: Bool = false, attributesHash: Int64? = nil, giftId: Int64, attributes: [TL.StarGiftAttributeIdType]? = nil, offset: String, limit: Int32) async throws -> TL.Payments.ResaleStarGifts {
-      try await client.invoke(TL.Payments.GetResaleStarGifts(sortByPrice: sortByPrice, sortByNum: sortByNum, forCraft: forCraft, starsOnly: starsOnly, attributesHash: attributesHash, giftId: giftId, attributes: attributes, offset: offset, limit: limit))
+    /// TL: `payments.getResaleStarGifts#7a5fa236 flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true for_craft:flags.4?true stars_only:flags.5?true ton_only:flags.6?true fragment_only:flags.7?true attributes_hash:flags.0?long gift_id:long attributes:flags.3?Vector<StarGiftAttributeId> offset:string limit:int = payments.ResaleStarGifts`
+    public func getResaleStarGifts(sortByPrice: Bool = false, sortByNum: Bool = false, forCraft: Bool = false, starsOnly: Bool = false, tonOnly: Bool = false, fragmentOnly: Bool = false, attributesHash: Int64? = nil, giftId: Int64, attributes: [TL.StarGiftAttributeIdType]? = nil, offset: String, limit: Int32) async throws -> TL.Payments.ResaleStarGifts {
+      try await client.invoke(TL.Payments.GetResaleStarGifts(sortByPrice: sortByPrice, sortByNum: sortByNum, forCraft: forCraft, starsOnly: starsOnly, tonOnly: tonOnly, fragmentOnly: fragmentOnly, attributesHash: attributesHash, giftId: giftId, attributes: attributes, offset: offset, limit: limit))
     }
     /// TL: `payments.updateStarGiftPrice#edbe6ccb stargift:InputSavedStarGift resell_amount:StarsAmount = Updates`
     public func updateStarGiftPrice(stargift: TL.InputSavedStarGiftType, resellAmount: TL.StarsAmountType) async throws -> TL.UpdatesType {
@@ -326,6 +326,38 @@ extension TLClient {
     /// TL: `payments.deleteStarGift#3cdaf8aa stargift:InputSavedStarGift = Bool`
     public func deleteStarGift(stargift: TL.InputSavedStarGiftType) async throws -> Bool {
       try await client.invoke(TL.Payments.DeleteStarGift(stargift: stargift))
+    }
+    /// TL: `payments.withdrawStarsRevenueToWallet#5717e709 flags:# ton:flags.0?true peer:InputPeer amount:flags.1?long tmp_password:bytes = Bool`
+    public func withdrawStarsRevenueToWallet(ton: Bool = false, peer: TL.InputPeerType, amount: Int64? = nil, tmpPassword: Data) async throws -> Bool {
+      try await client.invoke(TL.Payments.WithdrawStarsRevenueToWallet(ton: ton, peer: peer, amount: amount, tmpPassword: tmpPassword))
+    }
+    /// TL: `payments.buyStarGiftOnchain#5c76a369 flags:# show_name:flags.2?true slug:string expected_amount:long peer:flags.0?InputPeer message:flags.1?TextWithEntities = payments.StarGiftOnchainSalePayload`
+    public func buyStarGiftOnchain(showName: Bool = false, slug: String, expectedAmount: Int64, peer: TL.InputPeerType? = nil, message: TL.TextWithEntities? = nil) async throws -> TL.Payments.StarGiftOnchainSalePayloadType {
+      try await client.invoke(TL.Payments.BuyStarGiftOnchain(showName: showName, slug: slug, expectedAmount: expectedAmount, peer: peer, message: message))
+    }
+    /// TL: `payments.updateStarGiftOnchainPrice#c240e3cf slug:string amount:long = payments.StarGiftOnchainSalePayload`
+    public func updateStarGiftOnchainPrice(slug: String, amount: Int64) async throws -> TL.Payments.StarGiftOnchainSalePayloadType {
+      try await client.invoke(TL.Payments.UpdateStarGiftOnchainPrice(slug: slug, amount: amount))
+    }
+    /// TL: `payments.cancelStarGiftOnchainSale#a24f493a slug:string = payments.StarGiftOnchainSalePayload`
+    public func cancelStarGiftOnchainSale(slug: String) async throws -> TL.Payments.StarGiftOnchainSalePayloadType {
+      try await client.invoke(TL.Payments.CancelStarGiftOnchainSale(slug: slug))
+    }
+    /// TL: `payments.sendStarGiftOnchainOffer#b57d903e slug:string amount:long duration:int random_id:long = payments.StarGiftOnchainOfferTx`
+    public func sendStarGiftOnchainOffer(slug: String, amount: Int64, duration: Int32, randomId: Int64) async throws -> TL.Payments.StarGiftOnchainOfferTx {
+      try await client.invoke(TL.Payments.SendStarGiftOnchainOffer(slug: slug, amount: amount, duration: duration, randomId: randomId))
+    }
+    /// TL: `payments.acceptStarGiftOnchainOffer#fbba9ede offer_msg_id:int = payments.StarGiftOnchainOfferTx`
+    public func acceptStarGiftOnchainOffer(offerMsgId: Int32) async throws -> TL.Payments.StarGiftOnchainOfferTx {
+      try await client.invoke(TL.Payments.AcceptStarGiftOnchainOffer(offerMsgId: offerMsgId))
+    }
+    /// TL: `payments.declineStarGiftOnchainOffer#5a1186a6 offer_msg_id:int = Updates`
+    public func declineStarGiftOnchainOffer(offerMsgId: Int32) async throws -> TL.UpdatesType {
+      try await client.invoke(TL.Payments.DeclineStarGiftOnchainOffer(offerMsgId: offerMsgId))
+    }
+    /// TL: `payments.cancelStarGiftOnchainOffer#1c12babc offer_msg_id:int = payments.StarGiftOnchainOfferTx`
+    public func cancelStarGiftOnchainOffer(offerMsgId: Int32) async throws -> TL.Payments.StarGiftOnchainOfferTx {
+      try await client.invoke(TL.Payments.CancelStarGiftOnchainOffer(offerMsgId: offerMsgId))
     }
   }
 }

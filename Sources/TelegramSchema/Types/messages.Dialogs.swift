@@ -14,27 +14,33 @@ extension TL.Messages {
   /// The TL type `messages.Dialogs` (3 constructors).
   @TLType
   public indirect enum DialogsType: Equatable, Sendable {
-    /// `messages.dialogs#15ba6c40 dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs`
+    /// `messages.dialogs#2dfdd993 flags:# topics:flags.0?Vector<ForumTopic> dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs`
     case dialogs(TL.Messages.Dialogs)
-    /// `messages.dialogsSlice#71e094f3 count:int dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs`
+    /// `messages.dialogsSlice#d1747044 flags:# count:int topics:flags.0?Vector<ForumTopic> dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs`
     case dialogsSlice(TL.Messages.DialogsSlice)
     /// `messages.dialogsNotModified#f0e3e596 count:int = messages.Dialogs`
     case dialogsNotModified(TL.Messages.DialogsNotModified)
   }
 
-  /// TL: `messages.dialogs#15ba6c40 dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs`
-  @TLObject(id: 0x15ba6c40)
+  /// TL: `messages.dialogs#2dfdd993 flags:# topics:flags.0?Vector<ForumTopic> dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs`
+  @TLObject(id: 0x2dfdd993)
+  @TLFlagsEquatable
   public struct Dialogs: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    @TLConditional("flags", bit: 0) public var topics: [TL.ForumTopicType]? = nil
     public var dialogs: [TL.DialogType]
     public var messages: [TL.MessageType]
     public var chats: [TL.ChatType]
     public var users: [TL.UserType]
   }
 
-  /// TL: `messages.dialogsSlice#71e094f3 count:int dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs`
-  @TLObject(id: 0x71e094f3)
+  /// TL: `messages.dialogsSlice#d1747044 flags:# count:int topics:flags.0?Vector<ForumTopic> dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs`
+  @TLObject(id: 0xd1747044)
+  @TLFlagsEquatable
   public struct DialogsSlice: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
     public var count: Int32
+    @TLConditional("flags", bit: 0) public var topics: [TL.ForumTopicType]? = nil
     public var dialogs: [TL.DialogType]
     public var messages: [TL.MessageType]
     public var chats: [TL.ChatType]

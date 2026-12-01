@@ -177,7 +177,8 @@ extension Writer {
       quote("blockquote", v.collapsed ? [.init("expandable")] : [], credit: v.caption, depth: next)
       { $0.rich(v.text, depth: next) }
     case .pageBlockBlockquoteBlocks(let v):
-      quote("blockquote", credit: v.caption, depth: next) { $0.blocks(v.blocks, depth: next) }
+      quote("blockquote", v.collapsed ? [.init("expandable")] : [], credit: v.caption, depth: next)
+      { $0.blocks(v.blocks, depth: next) }
     case .pageBlockPullquote(let v):
       quote("aside", credit: v.caption, depth: next) { $0.rich(v.text, depth: next) }
     case .pageBlockPhoto(let v):

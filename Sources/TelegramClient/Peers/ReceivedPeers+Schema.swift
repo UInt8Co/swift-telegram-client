@@ -273,6 +273,7 @@ extension TL.Messages.DialogsType: ReceivedPeerCarrying {
 /// `messages.dialogs`
 extension TL.Messages.Dialogs: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.topics.collectReceivedPeers(into: &peers)
     self.dialogs.collectReceivedPeers(into: &peers)
     self.messages.collectReceivedPeers(into: &peers)
     self.chats.collectReceivedPeers(into: &peers)
@@ -283,6 +284,7 @@ extension TL.Messages.Dialogs: ReceivedPeerCarrying {
 /// `messages.dialogsSlice`
 extension TL.Messages.DialogsSlice: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.topics.collectReceivedPeers(into: &peers)
     self.dialogs.collectReceivedPeers(into: &peers)
     self.messages.collectReceivedPeers(into: &peers)
     self.chats.collectReceivedPeers(into: &peers)
@@ -581,6 +583,7 @@ extension TL.Updates.DifferenceType: ReceivedPeerCarrying {
 /// `updates.difference`
 extension TL.Updates.Difference: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.topics.collectReceivedPeers(into: &peers)
     self.newMessages.collectReceivedPeers(into: &peers)
     self.otherUpdates.collectReceivedPeers(into: &peers)
     self.chats.collectReceivedPeers(into: &peers)
@@ -591,6 +594,7 @@ extension TL.Updates.Difference: ReceivedPeerCarrying {
 /// `updates.differenceSlice`
 extension TL.Updates.DifferenceSlice: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.topics.collectReceivedPeers(into: &peers)
     self.newMessages.collectReceivedPeers(into: &peers)
     self.otherUpdates.collectReceivedPeers(into: &peers)
     self.chats.collectReceivedPeers(into: &peers)
@@ -804,6 +808,7 @@ extension TL.Updates.ChannelDifferenceType: ReceivedPeerCarrying {
 /// `updates.channelDifferenceTooLong`
 extension TL.Updates.ChannelDifferenceTooLong: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.topics.collectReceivedPeers(into: &peers)
     self.dialog.collectReceivedPeers(into: &peers)
     self.messages.collectReceivedPeers(into: &peers)
     self.chats.collectReceivedPeers(into: &peers)
@@ -814,6 +819,7 @@ extension TL.Updates.ChannelDifferenceTooLong: ReceivedPeerCarrying {
 /// `updates.channelDifference`
 extension TL.Updates.ChannelDifference: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.topics.collectReceivedPeers(into: &peers)
     self.newMessages.collectReceivedPeers(into: &peers)
     self.otherUpdates.collectReceivedPeers(into: &peers)
     self.chats.collectReceivedPeers(into: &peers)
@@ -951,6 +957,7 @@ extension TL.Messages.BotResults: ReceivedPeerCarrying {
 /// `messages.peerDialogs`
 extension TL.Messages.PeerDialogs: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.topics.collectReceivedPeers(into: &peers)
     self.dialogs.collectReceivedPeers(into: &peers)
     self.messages.collectReceivedPeers(into: &peers)
     self.chats.collectReceivedPeers(into: &peers)

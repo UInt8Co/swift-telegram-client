@@ -46,7 +46,11 @@ import Testing
 
   @Test func legacyConstructorsMapToCurrentLayer() {
     let current: Set<UInt32> = [TL.Channel.tlConstructorID, TL.ChannelFull.tlConstructorID, TL.InputReplyToMessage.tlConstructorID,
-                  TL.MessageReplyHeader.tlConstructorID, TL.UserFull.tlConstructorID, TL.Wallet.NftItem.tlConstructorID]
+                  TL.MessageReplyHeader.tlConstructorID, TL.UserFull.tlConstructorID, TL.Wallet.NftItem.tlConstructorID,
+                  TL.CommunityFull.tlConstructorID, TL.DraftMessage.tlConstructorID, TL.DraftMessageEmpty.tlConstructorID,
+                  TL.MessageActionGramTransfer.tlConstructorID, TL.Messages.ForumTopics.tlConstructorID,
+                  TL.PeerSettings.tlConstructorID, TL.StarGiftUnique.tlConstructorID, TL.UpdateChannelTooLong.tlConstructorID,
+                  TL.Updates.ChannelDifference.tlConstructorID, TL.Updates.ChannelDifferenceTooLong.tlConstructorID]
     #expect(Set(TLArchive.legacyConstructors.values) == current)
     #expect(Set(TLArchive.legacyConstructors.keys).isDisjoint(with: current))
   }
@@ -63,6 +67,27 @@ import Testing
     try check(TL.MessageReplyHeader(replyToMsgId: 1, quoteText: "quoted"), old: 0x1b97_dd66)
     try check(TL.UserFull(id: 1, settings: .init(), notifySettings: .init(), commonChatsCount: 0), old: 0x06cb_e645)
     try check(TL.Wallet.NftItem(address: "item", ownerAddress: "owner", index: "1"), old: 0x3441_fd1c)
+  }
+
+  @Test func allShippedLayer233LayoutsDecode() throws {
+    func check<T: TLEncodable & TLDecodable & Equatable>(_ value: T, old: UInt32) throws {
+      let bytes = try Self.legacy(value.tlSerialized(), part: value, constructor: old)
+      #expect(throws: TLError.self) { try T(tlData: bytes) }
+      #expect(try TLArchive.decode(T.self, from: bytes) == value)
+    }
+    try check(TL.CommunityFull(id: 1, about: "About", chatPhoto: .photoEmpty(.init(id: 1)), linkedPeers: []),
+      old: 0xcbb7_a507)
+    try check(TL.DraftMessage(message: "draft", date: 1), old: 0x60fe_3294)
+    try check(TL.DraftMessageEmpty(date: 1), old: 0x1b0c_841a)
+    try check(TL.MessageActionGramTransfer(amount: 1, peerAddress: "peer", transactionId: "tx"), old: 0x9329_ea33)
+    try check(TL.Messages.ForumTopics(count: 0, topics: [], messages: [], chats: [], users: [], pts: 1),
+      old: 0x3676_17d3)
+    try check(TL.PeerSettings(reportSpam: true), old: 0xf477_41f7)
+    try check(TL.StarGiftUnique(id: 1, giftId: 2, title: "Gift", slug: "gift-1", num: 1, attributes: [],
+      availabilityIssued: 1, availabilityTotal: 10), old: 0x85f0_a9cd)
+    try check(TL.UpdateChannelTooLong(channelId: 7, pts: 100), old: 0x108d_941f)
+    try check(TL.Updates.ChannelDifference(pts: 1, newMessages: [], otherUpdates: [], chats: [], users: []),
+      old: 0x2064_674e)
   }
 
   @Test func fixedHistoricalReplyHeaderBytesDecode() throws {
