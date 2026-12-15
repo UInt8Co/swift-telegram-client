@@ -11,7 +11,7 @@ import MTProtoBaseSchema
 
 extension TL {
 
-  /// The TL type `WalletTransactionPeer` (7 constructors).
+  /// The TL type `WalletTransactionPeer` (8 constructors).
   @TLType
   public indirect enum WalletTransactionPeerType: Equatable, Sendable {
     /// `walletTransactionPeerUser#d4ea706d flags:# user_id:long address:string domain:flags.0?string = WalletTransactionPeer`
@@ -28,6 +28,8 @@ extension TL {
     case walletTransactionPeerTelegramGift(TL.WalletTransactionPeerTelegramGift)
     /// `walletTransactionPeerOnchainGift#4af4aff8 action:WalletOnchainGiftAction = WalletTransactionPeer`
     case walletTransactionPeerOnchainGift(TL.WalletTransactionPeerOnchainGift)
+    /// `walletTransactionPeerStaking#9f7783f7 action:WalletStakingAction = WalletTransactionPeer`
+    case walletTransactionPeerStaking(TL.WalletTransactionPeerStaking)
   }
 
   /// TL: `walletTransactionPeerUser#d4ea706d flags:# user_id:long address:string domain:flags.0?string = WalletTransactionPeer`
@@ -86,5 +88,11 @@ extension TL {
   @TLObject(id: 0x4af4aff8)
   public struct WalletTransactionPeerOnchainGift: Equatable, Sendable {
     public var action: TL.WalletOnchainGiftActionType
+  }
+
+  /// TL: `walletTransactionPeerStaking#9f7783f7 action:WalletStakingAction = WalletTransactionPeer`
+  @TLObject(id: 0x9f7783f7)
+  public struct WalletTransactionPeerStaking: Equatable, Sendable {
+    public var action: TL.WalletStakingActionType
   }
 }

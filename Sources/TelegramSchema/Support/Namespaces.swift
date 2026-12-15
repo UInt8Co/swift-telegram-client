@@ -39,6 +39,9 @@ extension TL {
   /// The TL namespace `ephemeral.*`.
   public enum Ephemeral {
   }
+  /// The TL namespace `feed.*`.
+  public enum Feed {
+  }
   /// The TL namespace `folders.*`.
   public enum Folders {
   }

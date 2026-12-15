@@ -359,5 +359,9 @@ extension TLClient {
     public func cancelStarGiftOnchainOffer(offerMsgId: Int32) async throws -> TL.Payments.StarGiftOnchainOfferTx {
       try await client.invoke(TL.Payments.CancelStarGiftOnchainOffer(offerMsgId: offerMsgId))
     }
+    /// TL: `payments.getResaleStarGiftsMerged#6d2df2ad flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true sort_desc:flags.4?true stars_only:flags.5?true ton_only:flags.6?true attributes_hash:flags.0?long gift_ids:Vector<long> attributes:flags.3?Vector<StarGiftAttributeId> query:flags.7?string offset:string limit:int = payments.ResaleStarGifts`
+    public func getResaleStarGiftsMerged(sortByPrice: Bool = false, sortByNum: Bool = false, sortDesc: Bool = false, starsOnly: Bool = false, tonOnly: Bool = false, attributesHash: Int64? = nil, giftIds: [Int64], attributes: [TL.StarGiftAttributeIdType]? = nil, query: String? = nil, offset: String, limit: Int32) async throws -> TL.Payments.ResaleStarGifts {
+      try await client.invoke(TL.Payments.GetResaleStarGiftsMerged(sortByPrice: sortByPrice, sortByNum: sortByNum, sortDesc: sortDesc, starsOnly: starsOnly, tonOnly: tonOnly, attributesHash: attributesHash, giftIds: giftIds, attributes: attributes, query: query, offset: offset, limit: limit))
+    }
   }
 }

@@ -14,20 +14,21 @@ extension TL.Messages {
   /// The TL type `messages.SponsoredMessages` (2 constructors).
   @TLType
   public indirect enum SponsoredMessagesType: Equatable, Sendable {
-    /// `messages.sponsoredMessages#ffda656d flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages`
+    /// `messages.sponsoredMessages#9aa4ce9f flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int first_after_posts:flags.3?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages`
     case sponsoredMessages(TL.Messages.SponsoredMessages)
     /// `messages.sponsoredMessagesEmpty#1839490f = messages.SponsoredMessages`
     case sponsoredMessagesEmpty(TL.Messages.SponsoredMessagesEmpty)
   }
 
-  /// TL: `messages.sponsoredMessages#ffda656d flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages`
-  @TLObject(id: 0xffda656d)
+  /// TL: `messages.sponsoredMessages#9aa4ce9f flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int first_after_posts:flags.3?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages`
+  @TLObject(id: 0x9aa4ce9f)
   @TLFlagsEquatable
   public struct SponsoredMessages: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
     @TLConditional("flags", bit: 0) public var postsBetween: Int32? = nil
     @TLConditional("flags", bit: 1) public var startDelay: Int32? = nil
     @TLConditional("flags", bit: 2) public var betweenDelay: Int32? = nil
+    @TLConditional("flags", bit: 3) public var firstAfterPosts: Int32? = nil
     public var messages: [TL.SponsoredMessage]
     public var chats: [TL.ChatType]
     public var users: [TL.UserType]

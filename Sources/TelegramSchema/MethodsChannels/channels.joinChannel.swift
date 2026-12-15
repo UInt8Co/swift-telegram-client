@@ -12,12 +12,15 @@ import MTProtoBaseSchema
 
 extension TL.Channels {
 
-  /// TL: `channels.joinChannel#7f6a1e22 channel:InputChannel = messages.ChatInviteJoinResult`
-  @TLObject(id: 0x7f6a1e22, returning: TL.Messages.ChatInviteJoinResultType.self)
+  /// TL: `channels.joinChannel#416cb50c flags:# for_news:flags.0?true channel:InputChannel = messages.ChatInviteJoinResult`
+  @TLObject(id: 0x416cb50c, returning: TL.Messages.ChatInviteJoinResultType.self)
+  @TLFlagsEquatable
   public struct JoinChannel: Equatable, Sendable {
     public static var tlMethodName: String {
       "channels.joinChannel"
     }
+    @TLFlags public var flags: UInt32 = 0
+    @TLConditional("flags", bit: 0) public var forNews: Bool = false
     public var channel: TL.InputChannelType
   }
 }

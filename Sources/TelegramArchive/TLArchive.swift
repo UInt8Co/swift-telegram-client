@@ -46,7 +46,7 @@ public enum TLArchive {
     0xa04e_8d3a: 0xc4c4_dd40, // channelFull, layer 231
     0x3bd4_b7c2: 0x75c1_ad70, // inputReplyToMessage, layer 231
     0x1b97_dd66: 0xddb5_ab75, // messageReplyHeader, layer 231
-    0x06cb_e645: 0xb90c_2afd, // userFull, layer 231
+    0x06cb_e645: 0x12c7_74ad, // userFull, layer 231
     0x3441_fd1c: 0x173d_faf3, // wallet.nftItem, layer 231
     0xcbb7_a507: 0x7067_02fb, // communityFull, layer 233
     0x60fe_3294: 0x9cb1_d4fa, // draftMessage, layer 233
@@ -58,6 +58,8 @@ public enum TLArchive {
     0x108d_941f: 0x0f4e_4e5a, // updateChannelTooLong, layer 233
     0x2064_674e: 0xd29d_e13d, // updates.channelDifference, layer 233
     0xa4bc_c6fe: 0x15b3_7781, // updates.channelDifferenceTooLong, layer 233
+    0xb90c_2afd: 0x12c7_74ad, // userFull, layer 234
+    0xffda_656d: 0x9aa4_ce9f, // messages.sponsoredMessages, layer 234
   ]
 
   /// Decodes retained boxed TL, which may predate the current layer. The

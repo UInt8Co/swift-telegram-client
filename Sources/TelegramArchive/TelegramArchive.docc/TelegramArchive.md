@@ -45,7 +45,11 @@ and adds ten layer-233 layouts whose successors only added optional fields:
 `updates.channelDifferenceTooLong`. Its `pageBlockBlockquoteBlocks`,
 `messages.dialogs`, `messages.dialogsSlice`, `messages.peerDialogs`,
 `updates.difference`, and `updates.differenceSlice` gained a flags word, which
-changes their layout, so layer-233 bytes holding them do not decode.
+changes their layout, so layer-233 bytes holding them do not decode. Layer 236
+retains the earlier compatible entries (updating `userFull` to its layer-236
+constructor) and adds layer-234 substitutions for `userFull` and
+`messages.sponsoredMessages`; its `inputMessageReadMetric` gained a flags word,
+so layer-234 bytes holding it do not decode.
 Only words rejected by the TL reader as constructors are substituted; matching
 integer values inside ordinary fields are unchanged. The original bytes are
 never rewritten. Unknown layouts still throw; this is not a general decoder

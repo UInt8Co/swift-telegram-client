@@ -11,7 +11,7 @@ import MTProtoBaseSchema
 
 extension TL {
 
-  /// TL: `peerSettings#2441c84b flags:# report_spam:flags.0?true add_contact:flags.1?true block_contact:flags.2?true share_contact:flags.3?true need_contacts_exception:flags.4?true report_geo:flags.5?true autoarchived:flags.7?true invite_members:flags.8?true request_chat_broadcast:flags.10?true business_bot_paused:flags.11?true business_bot_can_reply:flags.12?true geo_distance:flags.6?int request_chat_title:flags.9?string request_chat_date:flags.9?int business_bot_id:flags.13?long business_bot_manage_url:flags.13?string charge_paid_message_stars:flags.14?long registration_month:flags.15?string phone_country:flags.16?string name_change_date:flags.17?int photo_change_date:flags.18?int bot_inviter_id:flags.19?long bot_owner_id:flags.20?long = PeerSettings`
+  /// TL: `peerSettings#2441c84b flags:# report_spam:flags.0?true add_contact:flags.1?true block_contact:flags.2?true share_contact:flags.3?true need_contacts_exception:flags.4?true report_geo:flags.5?true autoarchived:flags.7?true invite_members:flags.8?true request_chat_broadcast:flags.10?true business_bot_paused:flags.11?true business_bot_can_reply:flags.12?true spam:flags.21?true geo_distance:flags.6?int request_chat_title:flags.9?string request_chat_date:flags.9?int business_bot_id:flags.13?long business_bot_manage_url:flags.13?string charge_paid_message_stars:flags.14?long registration_month:flags.15?string phone_country:flags.16?string name_change_date:flags.17?int photo_change_date:flags.18?int bot_inviter_id:flags.19?long bot_owner_id:flags.20?long = PeerSettings`
   @TLObject(id: 0x2441c84b)
   @TLFlagsEquatable
   public struct PeerSettings: Equatable, Sendable {
@@ -27,6 +27,7 @@ extension TL {
     @TLConditional("flags", bit: 10) public var requestChatBroadcast: Bool = false
     @TLConditional("flags", bit: 11) public var businessBotPaused: Bool = false
     @TLConditional("flags", bit: 12) public var businessBotCanReply: Bool = false
+    @TLConditional("flags", bit: 21) public var spam: Bool = false
     @TLConditional("flags", bit: 6) public var geoDistance: Int32? = nil
     @TLConditional("flags", bit: 9) public var requestChatTitle: String? = nil
     @TLConditional("flags", bit: 9) public var requestChatDate: Int32? = nil

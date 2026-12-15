@@ -11,7 +11,7 @@ import MTProtoBaseSchema
 
 extension TL {
 
-  /// The TL type `Update` (176 constructors).
+  /// The TL type `Update` (180 constructors).
   @TLType
   public indirect enum UpdateType: Equatable, Sendable {
     /// `updateNewMessage#1f2b0afd message:Message pts:int pts_count:int = Update`
@@ -366,6 +366,14 @@ extension TL {
     case updateMessageWidgetData(TL.UpdateMessageWidgetData)
     /// `updateTranscribedAudioFile#734c2e7b flags:# pending:flags.0?true transcription_id:long text:string = Update`
     case updateTranscribedAudioFile(TL.UpdateTranscribedAudioFile)
+    /// `updateBotProfileWidgetQuery#a9e0f526 flags:# query_id:long query_type:WidgetQueryType user_id:long data:bytes wallet_card:flags.0?wallet.Card = Update`
+    case updateBotProfileWidgetQuery(TL.UpdateBotProfileWidgetQuery)
+    /// `updateBotProfileWidgetData#e8c61aa8 bot_id:long chat_data:string = Update`
+    case updateBotProfileWidgetData(TL.UpdateBotProfileWidgetData)
+    /// `updateBotProfileWidget#8ecbfbed flags:# bot_id:long widget:flags.0?BotProfileWidget = Update`
+    case updateBotProfileWidget(TL.UpdateBotProfileWidget)
+    /// `updateReadFeed#74585fb1 flags:# filter_id:int max_position:FeedPosition unread_count:flags.0?int unread_muted_count:flags.0?int = Update`
+    case updateReadFeed(TL.UpdateReadFeed)
   }
 
   /// TL: `updateNewMessage#1f2b0afd message:Message pts:int pts_count:int = Update`
@@ -1862,5 +1870,44 @@ extension TL {
     @TLConditional("flags", bit: 0) public var pending: Bool = false
     public var transcriptionId: Int64
     public var text: String
+  }
+
+  /// TL: `updateBotProfileWidgetQuery#a9e0f526 flags:# query_id:long query_type:WidgetQueryType user_id:long data:bytes wallet_card:flags.0?wallet.Card = Update`
+  @TLObject(id: 0xa9e0f526)
+  @TLFlagsEquatable
+  public struct UpdateBotProfileWidgetQuery: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    public var queryId: Int64
+    public var queryType: TL.WidgetQueryTypeType
+    public var userId: Int64
+    public var data: Data
+    @TLConditional("flags", bit: 0) public var walletCard: TL.Wallet.Card? = nil
+  }
+
+  /// TL: `updateBotProfileWidgetData#e8c61aa8 bot_id:long chat_data:string = Update`
+  @TLObject(id: 0xe8c61aa8)
+  public struct UpdateBotProfileWidgetData: Equatable, Sendable {
+    public var botId: Int64
+    public var chatData: String
+  }
+
+  /// TL: `updateBotProfileWidget#8ecbfbed flags:# bot_id:long widget:flags.0?BotProfileWidget = Update`
+  @TLObject(id: 0x8ecbfbed)
+  @TLFlagsEquatable
+  public struct UpdateBotProfileWidget: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    public var botId: Int64
+    @TLConditional("flags", bit: 0) public var widget: TL.BotProfileWidget? = nil
+  }
+
+  /// TL: `updateReadFeed#74585fb1 flags:# filter_id:int max_position:FeedPosition unread_count:flags.0?int unread_muted_count:flags.0?int = Update`
+  @TLObject(id: 0x74585fb1)
+  @TLFlagsEquatable
+  public struct UpdateReadFeed: Equatable, Sendable {
+    @TLFlags public var flags: UInt32 = 0
+    public var filterId: Int32
+    public var maxPosition: TL.FeedPosition
+    @TLConditional("flags", bit: 0) public var unreadCount: Int32? = nil
+    @TLConditional("flags", bit: 0) public var unreadMutedCount: Int32? = nil
   }
 }

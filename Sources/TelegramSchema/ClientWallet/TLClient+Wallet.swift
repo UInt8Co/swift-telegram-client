@@ -127,5 +127,17 @@ extension TLClient {
     public func setCardStickers(stickers: [TL.InputWalletCardSticker], bgNftAddress: String? = nil) async throws -> TL.Wallet.Card {
       try await client.invoke(TL.Wallet.SetCardStickers(stickers: stickers, bgNftAddress: bgNftAddress))
     }
+    /// TL: `wallet.getStakingInfo#a75d90fb = wallet.StakingInfo`
+    public func getStakingInfo() async throws -> TL.WalletStakingInfo {
+      try await client.invoke(TL.Wallet.GetStakingInfo())
+    }
+    /// TL: `wallet.stake#321d6b4f flags:# stake_all:flags.0?true amount:long = wallet.StakingPrepared`
+    public func stake(stakeAll: Bool = false, amount: Int64) async throws -> TL.WalletStakingPrepared {
+      try await client.invoke(TL.Wallet.Stake(stakeAll: stakeAll, amount: amount))
+    }
+    /// TL: `wallet.unstake#f46f432c flags:# withdraw_all:flags.0?true amount:long = wallet.StakingPrepared`
+    public func unstake(withdrawAll: Bool = false, amount: Int64) async throws -> TL.WalletStakingPrepared {
+      try await client.invoke(TL.Wallet.Unstake(withdrawAll: withdrawAll, amount: amount))
+    }
   }
 }

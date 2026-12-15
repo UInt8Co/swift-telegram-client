@@ -228,6 +228,16 @@ let package = Package(
       path: "Sources/TelegramSchema/MethodsEphemeral"
     ),
     .target(
+      name: "TelegramSchemaMethodsFeed",
+      dependencies: [
+        "TelegramSchemaSupport",
+        "TelegramSchemaTypes",
+        .product(name: "TLCoding", package: "swift-mtproto"),
+        .product(name: "MTProtoBaseSchema", package: "swift-mtproto"),
+      ],
+      path: "Sources/TelegramSchema/MethodsFeed"
+    ),
+    .target(
       name: "TelegramSchemaMethodsFolders",
       dependencies: [
         "TelegramSchemaSupport",
@@ -538,6 +548,18 @@ let package = Package(
       path: "Sources/TelegramSchema/ClientEphemeral"
     ),
     .target(
+      name: "TelegramSchemaClientFeed",
+      dependencies: [
+        "TelegramSchemaSupport",
+        "TelegramSchemaTypes",
+        "TelegramSchemaClient",
+        "TelegramSchemaMethodsFeed",
+        .product(name: "TLCoding", package: "swift-mtproto"),
+        .product(name: "MTProtoBaseSchema", package: "swift-mtproto"),
+      ],
+      path: "Sources/TelegramSchema/ClientFeed"
+    ),
+    .target(
       name: "TelegramSchemaClientFolders",
       dependencies: [
         "TelegramSchemaSupport",
@@ -768,6 +790,7 @@ let package = Package(
         "TelegramSchemaMethodsCommunities",
         "TelegramSchemaMethodsContacts",
         "TelegramSchemaMethodsEphemeral",
+        "TelegramSchemaMethodsFeed",
         "TelegramSchemaMethodsFolders",
         "TelegramSchemaMethodsFragment",
         "TelegramSchemaMethodsHelp",
@@ -797,6 +820,7 @@ let package = Package(
         "TelegramSchemaClientCommunities",
         "TelegramSchemaClientContacts",
         "TelegramSchemaClientEphemeral",
+        "TelegramSchemaClientFeed",
         "TelegramSchemaClientFolders",
         "TelegramSchemaClientFragment",
         "TelegramSchemaClientHelp",

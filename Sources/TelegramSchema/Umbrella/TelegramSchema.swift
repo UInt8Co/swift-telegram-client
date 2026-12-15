@@ -18,6 +18,7 @@
 @_exported import TelegramSchemaMethodsCommunities
 @_exported import TelegramSchemaMethodsContacts
 @_exported import TelegramSchemaMethodsEphemeral
+@_exported import TelegramSchemaMethodsFeed
 @_exported import TelegramSchemaMethodsFolders
 @_exported import TelegramSchemaMethodsFragment
 @_exported import TelegramSchemaMethodsHelp
@@ -47,6 +48,7 @@
 @_exported import TelegramSchemaClientCommunities
 @_exported import TelegramSchemaClientContacts
 @_exported import TelegramSchemaClientEphemeral
+@_exported import TelegramSchemaClientFeed
 @_exported import TelegramSchemaClientFolders
 @_exported import TelegramSchemaClientFragment
 @_exported import TelegramSchemaClientHelp

@@ -187,5 +187,21 @@ extension TLClient {
     public func setBotSettings(bot: TL.InputUserType? = nil, inlineMode: Bool? = nil, inlinePlaceholder: String? = nil, inlineGeo: Bool? = nil, inlineFeedback: Int32? = nil, nochats: Bool? = nil, chatHistory: Bool? = nil, business: Bool? = nil, canManageBots: Bool? = nil, guestchat: Bool? = nil, `guard`: Bool? = nil, forumView: Bool? = nil, forumCanManageTopics: Bool? = nil, forumSidebar: Bool? = nil, botToBotCommunicationMode: Bool? = nil, callbackMode: String? = nil) async throws -> TL.UserType {
       try await client.invoke(TL.Bots.SetBotSettings(bot: bot, inlineMode: inlineMode, inlinePlaceholder: inlinePlaceholder, inlineGeo: inlineGeo, inlineFeedback: inlineFeedback, nochats: nochats, chatHistory: chatHistory, business: business, canManageBots: canManageBots, guestchat: guestchat, guard: `guard`, forumView: forumView, forumCanManageTopics: forumCanManageTopics, forumSidebar: forumSidebar, botToBotCommunicationMode: botToBotCommunicationMode, callbackMode: callbackMode))
     }
+    /// TL: `bots.getProfileWidgetQueryAnswer#85748074 bot:InputUser query_type:WidgetQueryType data:bytes = messages.BotWidgetQueryAnswer`
+    public func getProfileWidgetQueryAnswer(bot: TL.InputUserType, queryType: TL.WidgetQueryTypeType, data: Data) async throws -> TL.Messages.BotWidgetQueryAnswer {
+      try await client.invoke(TL.Bots.GetProfileWidgetQueryAnswer(bot: bot, queryType: queryType, data: data))
+    }
+    /// TL: `bots.editProfileWidgetData#35ff9572 flags:# cache_time:flags.0?int public_data:string = Bool`
+    public func editProfileWidgetData(cacheTime: Int32? = nil, publicData: String) async throws -> Bool {
+      try await client.invoke(TL.Bots.EditProfileWidgetData(cacheTime: cacheTime, publicData: publicData))
+    }
+    /// TL: `bots.editProfileWidgetChatData#fcc22359 user_id:InputUser chat_data:string = Bool`
+    public func editProfileWidgetChatData(userId: TL.InputUserType, chatData: String) async throws -> Bool {
+      try await client.invoke(TL.Bots.EditProfileWidgetChatData(userId: userId, chatData: chatData))
+    }
+    /// TL: `bots.getProfileWidgetPublicData#72a0d773 bot:InputUser hash:long = messages.WidgetPublicData`
+    public func getProfileWidgetPublicData(bot: TL.InputUserType, hash: Int64) async throws -> TL.Messages.WidgetPublicDataType {
+      try await client.invoke(TL.Bots.GetProfileWidgetPublicData(bot: bot, hash: hash))
+    }
   }
 }

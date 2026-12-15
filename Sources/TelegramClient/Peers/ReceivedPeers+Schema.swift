@@ -2428,3 +2428,54 @@ extension TL.Wallet.Transactions: ReceivedPeerCarrying {
     self.users.collectReceivedPeers(into: &peers)
   }
 }
+
+extension TL.Feed.FeedMessagesType: ReceivedPeerCarrying {
+  func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    switch self {
+    case .feedMessages(let value): value.collectReceivedPeers(into: &peers)
+    default: break
+    }
+  }
+}
+
+/// `feed.feedMessages`
+extension TL.Feed.FeedMessages: ReceivedPeerCarrying {
+  func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.messages.collectReceivedPeers(into: &peers)
+    self.chats.collectReceivedPeers(into: &peers)
+    self.users.collectReceivedPeers(into: &peers)
+  }
+}
+
+extension TL.FeedItemType: ReceivedPeerCarrying {
+  func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    switch self {
+    case .feedItemMessage(let value): value.collectReceivedPeers(into: &peers)
+    case .feedItemMessageGroup(let value): value.collectReceivedPeers(into: &peers)
+    default: break
+    }
+  }
+}
+
+/// `feedItemMessage`
+extension TL.FeedItemMessage: ReceivedPeerCarrying {
+  func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.message.collectReceivedPeers(into: &peers)
+  }
+}
+
+/// `feedItemMessageGroup`
+extension TL.FeedItemMessageGroup: ReceivedPeerCarrying {
+  func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.messages.collectReceivedPeers(into: &peers)
+  }
+}
+
+/// `feed.forYouFeed`
+extension TL.Feed.ForYouFeed: ReceivedPeerCarrying {
+  func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.items.collectReceivedPeers(into: &peers)
+    self.chats.collectReceivedPeers(into: &peers)
+    self.users.collectReceivedPeers(into: &peers)
+  }
+}

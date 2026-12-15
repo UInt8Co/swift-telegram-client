@@ -50,7 +50,8 @@ import Testing
                   TL.CommunityFull.tlConstructorID, TL.DraftMessage.tlConstructorID, TL.DraftMessageEmpty.tlConstructorID,
                   TL.MessageActionGramTransfer.tlConstructorID, TL.Messages.ForumTopics.tlConstructorID,
                   TL.PeerSettings.tlConstructorID, TL.StarGiftUnique.tlConstructorID, TL.UpdateChannelTooLong.tlConstructorID,
-                  TL.Updates.ChannelDifference.tlConstructorID, TL.Updates.ChannelDifferenceTooLong.tlConstructorID]
+                  TL.Updates.ChannelDifference.tlConstructorID, TL.Updates.ChannelDifferenceTooLong.tlConstructorID,
+                  TL.Messages.SponsoredMessages.tlConstructorID]
     #expect(Set(TLArchive.legacyConstructors.values) == current)
     #expect(Set(TLArchive.legacyConstructors.keys).isDisjoint(with: current))
   }
@@ -88,6 +89,18 @@ import Testing
     try check(TL.UpdateChannelTooLong(channelId: 7, pts: 100), old: 0x108d_941f)
     try check(TL.Updates.ChannelDifference(pts: 1, newMessages: [], otherUpdates: [], chats: [], users: []),
       old: 0x2064_674e)
+  }
+
+  @Test func allShippedLayer234LayoutsDecode() throws {
+    func check<T: TLEncodable & TLDecodable & Equatable>(_ value: T, old: UInt32) throws {
+      let bytes = try Self.legacy(value.tlSerialized(), part: value, constructor: old)
+      #expect(throws: TLError.self) { try T(tlData: bytes) }
+      #expect(try TLArchive.decode(T.self, from: bytes) == value)
+    }
+    try check(TL.UserFull(id: 1, settings: .init(), notifySettings: .init(), commonChatsCount: 0),
+      old: 0xb90c_2afd)
+    try check(TL.Messages.SponsoredMessages(messages: [], chats: [], users: []),
+      old: 0xffda_656d)
   }
 
   @Test func fixedHistoricalReplyHeaderBytesDecode() throws {

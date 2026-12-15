@@ -1107,5 +1107,17 @@ extension TLClient {
     public func getTranscriptionModels(version: Int32) async throws -> [TL.TranscriptionModel] {
       try await client.invoke(TL.Messages.GetTranscriptionModels(version: version))
     }
+    /// TL: `messages.reportFeedEvents#e4a2d5d0 events:Vector<InputFeedEvent> = Bool`
+    public func reportFeedEvents(events: [TL.InputFeedEvent]) async throws -> Bool {
+      try await client.invoke(TL.Messages.ReportFeedEvents(events: events))
+    }
+    /// TL: `messages.reportNotSpam#cbc097bb peer:InputPeer = Bool`
+    public func reportNotSpam(peer: TL.InputPeerType) async throws -> Bool {
+      try await client.invoke(TL.Messages.ReportNotSpam(peer: peer))
+    }
+    /// TL: `messages.getVoipModels#208de40b version:int = Vector<VoipModel>`
+    public func getVoipModels(version: Int32) async throws -> [TL.VoipModel] {
+      try await client.invoke(TL.Messages.GetVoipModels(version: version))
+    }
   }
 }

@@ -79,9 +79,9 @@ extension TLClient {
     public func updateUsername(channel: TL.InputChannelType, username: String) async throws -> Bool {
       try await client.invoke(TL.Channels.UpdateUsername(channel: channel, username: username))
     }
-    /// TL: `channels.joinChannel#7f6a1e22 channel:InputChannel = messages.ChatInviteJoinResult`
-    public func joinChannel(channel: TL.InputChannelType) async throws -> TL.Messages.ChatInviteJoinResultType {
-      try await client.invoke(TL.Channels.JoinChannel(channel: channel))
+    /// TL: `channels.joinChannel#416cb50c flags:# for_news:flags.0?true channel:InputChannel = messages.ChatInviteJoinResult`
+    public func joinChannel(forNews: Bool = false, channel: TL.InputChannelType) async throws -> TL.Messages.ChatInviteJoinResultType {
+      try await client.invoke(TL.Channels.JoinChannel(forNews: forNews, channel: channel))
     }
     /// TL: `channels.leaveChannel#f836aa95 channel:InputChannel = Updates`
     public func leaveChannel(channel: TL.InputChannelType) async throws -> TL.UpdatesType {
@@ -254,6 +254,10 @@ extension TLClient {
     /// TL: `channels.setMainProfileTab#3583fcb1 channel:InputChannel tab:ProfileTab = Bool`
     public func setMainProfileTab(channel: TL.InputChannelType, tab: TL.ProfileTabType) async throws -> Bool {
       try await client.invoke(TL.Channels.SetMainProfileTab(channel: channel, tab: tab))
+    }
+    /// TL: `channels.editChannelNews#d704f985 channel:InputChannel news:Bool = Updates`
+    public func editChannelNews(channel: TL.InputChannelType, news: Bool) async throws -> TL.UpdatesType {
+      try await client.invoke(TL.Channels.EditChannelNews(channel: channel, news: news))
     }
   }
 }

@@ -11,8 +11,9 @@ import MTProtoBaseSchema
 
 extension TL {
 
-  /// TL: `inputMessageReadMetric#402b4495 msg_id:int view_id:long time_in_view_ms:int active_time_in_view_ms:int height_to_viewport_ratio_permille:int seen_range_ratio_permille:int = InputMessageReadMetric`
-  @TLObject(id: 0x402b4495)
+  /// TL: `inputMessageReadMetric#ea8fc40d msg_id:int view_id:long time_in_view_ms:int active_time_in_view_ms:int height_to_viewport_ratio_permille:int seen_range_ratio_permille:int flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string surface:flags.3?string event_time:flags.4?int = InputMessageReadMetric`
+  @TLObject(id: 0xea8fc40d)
+  @TLFlagsEquatable
   public struct InputMessageReadMetric: Equatable, Sendable {
     public var msgId: Int32
     public var viewId: Int64
@@ -20,5 +21,11 @@ extension TL {
     public var activeTimeInViewMs: Int32
     public var heightToViewportRatioPermille: Int32
     public var seenRangeRatioPermille: Int32
+    @TLFlags public var flags: UInt32 = 0
+    @TLConditional("flags", bit: 0) public var recommendationId: Int64? = nil
+    @TLConditional("flags", bit: 1) public var recommendationRank: Int32? = nil
+    @TLConditional("flags", bit: 2) public var recommendationRole: String? = nil
+    @TLConditional("flags", bit: 3) public var surface: String? = nil
+    @TLConditional("flags", bit: 4) public var eventTime: Int32? = nil
   }
 }
