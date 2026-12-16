@@ -35,6 +35,7 @@ errors and cancellation; returned updates remain the caller’s responsibility.
 
 ### Join requests and Mini Apps
 
+- ``JoinRequestQueries``
 - ``JoinRequestQueryAnswer``
 - ``JoinRequestQueryFailure``
 - ``MiniAppInitData``

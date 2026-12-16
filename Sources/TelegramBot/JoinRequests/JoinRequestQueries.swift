@@ -48,3 +48,26 @@ public enum JoinRequestQueryFailure: String, Error, Equatable, Sendable, CaseIte
   /// The exact RPC message, suitable for logs.
   public var description: String { rawValue }
 }
+
+/// Immediate join-query extraction at push intake.
+public enum JoinRequestQueries {
+  /// The join requests in a push that carry a guard-bot `query_id`.
+  ///
+  /// Extract them at push intake, ahead of any per-chat ordering, so earlier work in the
+  /// request's chat does not consume Telegram's ten-second answer window. Requests without
+  /// a `query_id` (the bot is not the chat's guard bot, or the requester's client predates
+  /// guard bots) are left to ordinary update handling.
+  public static func from(_ container: TL.UpdatesType) -> [TL.UpdateBotChatInviteRequester] {
+    let updates: [TL.UpdateType]
+    switch container {
+    case .updates(let value): updates = value.updates
+    case .updatesCombined(let value): updates = value.updates
+    case .updateShort(let value): updates = [value.update]
+    default: return []
+    }
+    return updates.compactMap { update in
+      if case .updateBotChatInviteRequester(let request) = update, request.queryId != nil { return request }
+      return nil
+    }
+  }
+}

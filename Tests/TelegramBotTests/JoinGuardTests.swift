@@ -68,6 +68,21 @@ import Testing
     return raw(fields(), extra: ["hash": hex(mac)])
   }
 
+  @Test func pushedJoinQueriesAreOnlyGuardRequests() {
+    func request(_ queryID: Int64?) -> TL.UpdateType {
+      .updateBotChatInviteRequester(
+        .init(
+          peer: .peerChannel(.init(channelId: 5)), date: 1, userId: 7, about: "",
+          invite: .chatInvitePublicJoinRequests(.init()), qts: 1, queryId: queryID))
+    }
+    let push = TL.UpdatesType.updates(
+      .init(updates: [request(nil), request(9), .updateBotStopped(.init(userId: 7, date: 1, stopped: true, qts: 2))],
+        users: [], chats: [], date: 1, seq: 0))
+    #expect(JoinRequestQueries.from(push).map(\.queryId) == [9])
+    #expect(JoinRequestQueries.from(.updateShort(.init(update: request(3), date: 1))).map(\.queryId) == [3])
+    #expect(JoinRequestQueries.from(.updatesTooLong(.init())).isEmpty)
+  }
+
   @Test func answersMapToTL() {
     #expect(JoinRequestQueryAnswer.approve.result == .joinChatBotResultApproved(.init()))
     #expect(JoinRequestQueryAnswer.decline.result == .joinChatBotResultDeclined(.init()))
