@@ -109,6 +109,13 @@ import Testing
     #expect(try MiniAppInitData(raw: "a=b+c&auth_date=1&hash=h").fields["a"] == "b c")
   }
 
+  @Test func joinQueryIDKeepsItsBitPatternWhenPrintedUnsigned() throws {
+    let signed = try MiniAppInitData(raw: "chat_join_request_query_id=-2&auth_date=1&hash=h")
+    let unsigned = try MiniAppInitData(raw: "chat_join_request_query_id=18446744073709551614&auth_date=1&hash=h")
+    #expect(signed.chatJoinRequestQueryID == -2)
+    #expect(unsigned.chatJoinRequestQueryID == -2)
+  }
+
   @Test func rejectsMalformed() {
     #expect(throws: (any Error).self) { try MiniAppInitData(raw: "hash=a") }
     #expect(throws: (any Error).self) { try MiniAppInitData(raw: "auth_date=1") }

@@ -75,7 +75,8 @@ public struct MiniAppInitData: Sendable, Equatable {
   public var chatInstance: String?
   /// `query_id`.
   public var queryID: String?
-  /// `chat_join_request_query_id`.
+  /// `chat_join_request_query_id`, as the TL `long` it was issued as. Clients that
+  /// print it as an unsigned 64-bit number are read back to the same bit pattern.
   public var chatJoinRequestQueryID: Int64?
   public var startParam: String?
   public var authDate: Date
@@ -106,7 +107,9 @@ public struct MiniAppInitData: Sendable, Equatable {
     self.chatType = fields["chat_type"]
     self.chatInstance = fields["chat_instance"]
     self.queryID = fields["query_id"]
-    self.chatJoinRequestQueryID = fields["chat_join_request_query_id"].flatMap { Int64($0) }
+    self.chatJoinRequestQueryID = fields["chat_join_request_query_id"].flatMap {
+      Int64($0) ?? UInt64($0).map { Int64(bitPattern: $0) }
+    }
     self.startParam = fields["start_param"]
     self.authDate = Date(timeIntervalSince1970: TimeInterval(seconds))
     self.hash = hash
