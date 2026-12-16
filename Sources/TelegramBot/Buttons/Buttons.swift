@@ -57,6 +57,14 @@ public struct RichButton: Sendable {
         type: .inlineButtonTypeUrl(.init(url: url)), style: style.value))
   }
 
+  /// Creates a button that opens a Mini App at a URL.
+  public static func webApp(_ title: String, url: String, style: Style = .plain) -> RichButton {
+    .init(
+      pageButton: .init(
+        text: Text(title).richText,
+        type: .inlineButtonTypeWebView(.init(url: url)), style: style.value))
+  }
+
   /// Creates a button that copies literal text to the clipboard.
   public static func copy(_ title: String, text: String) -> RichButton {
     .init(

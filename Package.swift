@@ -73,7 +73,10 @@ let package = Package(
     // commands and the events that add a bot to a group.
     .target(
       name: "TelegramBot",
-      dependencies: ["TelegramClient", "TelegramSchema", "TelegramRichText"]
+      dependencies: [
+        "TelegramClient", "TelegramSchema", "TelegramRichText",
+        .product(name: "Crypto", package: "swift-crypto"),
+      ]
     ),
     .testTarget(
       name: "TelegramBotTests",

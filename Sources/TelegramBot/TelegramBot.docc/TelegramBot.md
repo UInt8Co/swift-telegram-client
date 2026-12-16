@@ -33,6 +33,12 @@ errors and cancellation; returned updates remain the caller’s responsibility.
 - ``ButtonRow``
 - ``RichButtonBuilder``
 
+### Join requests and Mini Apps
+
+- ``JoinRequestQueryAnswer``
+- ``JoinRequestQueryFailure``
+- ``MiniAppInitData``
+
 ### Draft streams
 
 - <doc:DraftStreams>
