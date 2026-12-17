@@ -42,6 +42,29 @@ import Testing
     #expect(try TL.PageBlockType(tlData: expected.tlSerialized()) == expected)
   }
 
+  @Test func buttonsInsideTextAndTableCellsEmitTextButtons() throws {
+    let data = Data("toggle:1".utf8)
+    let message = RichMessage {
+      Paragraph {
+        RichButton.callback("✅", data: data, style: .success)
+        Text(" Item")
+      }
+      Table(headers: ["Entity"]) {
+        Row { Cell { RichButton.url("Open", "https://example.com"); Text(" site") } }
+      }
+    }
+    let inline = TL.RichTextType.textButton(
+      .init(
+        text: Text("✅").richText, type: .inlineButtonTypeCallback(.init(data: data)),
+        style: .init(bgSuccess: true)))
+    #expect(
+      message.blocks.first
+        == .pageBlockParagraph(.init(text: .textConcat(.init(texts: [inline, Text(" Item").richText])))))
+    #expect(message.text.hasPrefix("✅ Item"))
+    #expect(try message.richMessage == .inputRichMessage(.init(blocks: message.blocks)))
+    #expect(try TL.RichTextType(tlData: inline.tlSerialized()) == inline)
+  }
+
   @Test func stylesAndAlignmentsUseTheirFlags() throws {
     let styles: [TL.RichButtonStyle?] = [
       nil, .init(bgPrimary: true), .init(bgDanger: true),

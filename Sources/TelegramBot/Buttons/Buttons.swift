@@ -73,6 +73,14 @@ public struct RichButton: Sendable {
   }
 }
 
+/// The same button placed inside text (`textButton`): in a paragraph, a
+/// table cell or any other inline content, beside what it acts on.
+extension RichButton: InlineContent {
+  public var richText: TL.RichTextType {
+    .textButton(.init(text: pageButton.text, type: pageButton.type, style: pageButton.style))
+  }
+}
+
 /// A row of native buttons usable anywhere the rich-text DSL accepts a block.
 public struct ButtonRow: BlockContent {
   /// The row's horizontal alignment.
