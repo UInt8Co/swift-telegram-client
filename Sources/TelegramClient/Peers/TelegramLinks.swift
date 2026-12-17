@@ -116,14 +116,8 @@ public enum TelegramLink {
       {
         result.insert(parts[0].lowercased() == "addemoji" ? .emojiSet(name) : .stickerSet(name))
       }
-      // Known non-username routes; not an exhaustive list of Telegram actions.
-      let reserved: Set<String> = [
-        "c", "s", "joinchat", "addstickers", "addemoji", "addtheme", "setlanguage", "share", "iv",
-        "proxy", "socks", "login", "confirmphone", "boost", "contact", "invoice", "giftcode", "m",
-        "nft", "addlist", "bg",
-      ]
       let candidate = parts.first == "s" ? parts.dropFirst().first : parts.first
-      if let candidate, !reserved.contains(candidate.lowercased()),
+      if let candidate, !reservedRoutes.contains(candidate.lowercased()),
         let name = TelegramUsername.normalized(candidate)
       {
         result.insert(.username(name))
@@ -131,6 +125,13 @@ public enum TelegramLink {
     }
     return result
   }
+
+  /// Known `t.me` routes that are not usernames; not an exhaustive list of Telegram actions.
+  static let reservedRoutes: Set<String> = [
+    "c", "s", "joinchat", "addstickers", "addemoji", "addtheme", "setlanguage", "share", "iv",
+    "proxy", "socks", "login", "confirmphone", "boost", "contact", "invoice", "giftcode", "m",
+    "nft", "addlist", "bg",
+  ]
 
   /// Accepts only an explicit tg://user route with one positive ASCII-decimal id.
   /// Rejects credentials, ports, paths, trailing host dots, duplicate IDs and overflow.

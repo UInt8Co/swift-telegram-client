@@ -260,6 +260,7 @@ Link parsing separates destination recognition from application URL canonicaliza
 - ``TelegramUsername``
 - ``TelegramLink``
 - ``TelegramLinkDestination``
+- ``TelegramMessageLink``
 - ``ProfileMusic``
 - ``PeerDisplayText``
 
