@@ -11,7 +11,7 @@ public enum MessageContentRejection {
   /// This includes permissions and stale references, not a fallback policy.
   public static func mediaOrEntities(_ error: any Error) -> Bool {
     guard let rpc = error as? MTProtoRPCError, [400, 403, 406].contains(rpc.code) else { return false }
-    return rpc.message.hasPrefix("FILE_REFERENCE_") || ["MEDIA_EMPTY", "MEDIA_INVALID",
+    return StaleFileReference.describes(error) || ["MEDIA_EMPTY", "MEDIA_INVALID",
       "MEDIA_FILE_INVALID", "PHOTO_INVALID", "DOCUMENT_INVALID", "CHAT_SEND_MEDIA_FORBIDDEN", "CHAT_SEND_PHOTOS_FORBIDDEN",
       "CHAT_SEND_VIDEOS_FORBIDDEN", "CHAT_SEND_AUDIOS_FORBIDDEN", "CHAT_SEND_VOICES_FORBIDDEN",
       "CHAT_SEND_DOCS_FORBIDDEN", "CHAT_SEND_STICKERS_FORBIDDEN", "CHAT_SEND_GIFS_FORBIDDEN",

@@ -126,4 +126,15 @@ import Testing
     #expect(!TransientRPCFailure.describes(MTProtoRPCError(code: 500, message: "INTERNAL")))
     #expect(ServerTimeout.attempts == 3)
   }
+
+  @Test func staleFileReferencesAreRecognizedByPrefixOnly() {
+    for message in ["FILE_REFERENCE_EXPIRED", "FILE_REFERENCE_INVALID", "FILE_REFERENCE_0_EXPIRED"] {
+      #expect(StaleFileReference.describes(MTProtoRPCError(code: 400, message: message)))
+    }
+    for message in ["FILE_ID_INVALID", "LOCATION_INVALID", "MEDIA_EMPTY", "X_FILE_REFERENCE_EXPIRED"] {
+      #expect(!StaleFileReference.describes(MTProtoRPCError(code: 400, message: message)))
+    }
+    #expect(!StaleFileReference.describes(CancellationError()))
+    #expect(!StaleFileReference.describes(Failure.other))
+  }
 }

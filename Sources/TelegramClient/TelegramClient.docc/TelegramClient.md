@@ -211,6 +211,7 @@ to repeat.
 - ``PeerAccessFailure``
 - ``RPCServerFailure``
 - ``ServerTransientFailure``
+- ``StaleFileReference``
 
 ### Ordered intake and recovery
 

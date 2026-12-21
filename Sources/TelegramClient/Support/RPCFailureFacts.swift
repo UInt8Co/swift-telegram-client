@@ -10,6 +10,17 @@ public enum TargetUserDeactivated {
   }
 }
 
+/// A file reference has expired or no longer matches its file (`FILE_REFERENCE_*`).
+/// The reference must be refreshed from a newer copy of the object that carried
+/// it; this fact does not say how, or whether retrying with it is safe.
+public enum StaleFileReference {
+  /// Recognizes RPC messages that start with `FILE_REFERENCE_`, whatever the
+  /// status (Telegram sends 400), so callers can gate the status themselves.
+  public static func describes(_ error: any Error) -> Bool {
+    (error as? MTProtoRPCError)?.message.hasPrefix("FILE_REFERENCE_") ?? false
+  }
+}
+
 /// A request was refused as made, or the client could not resolve its target.
 /// This fact includes *all* 4xx errors, including authorization and flood waits;
 /// it does not establish permanence or authorize skipping or retrying work.
