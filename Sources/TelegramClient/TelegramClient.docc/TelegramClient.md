@@ -269,6 +269,11 @@ Link parsing separates destination recognition from application URL canonicaliza
 
 Metadata caches retain lightweight projections and support caller-selected lifetimes
 and capacities. Featured-pack traversal requires a user account and performs only reads.
+``CustomEmojiCache`` also keeps the documents it fetches, so a caller can download a
+custom emoji's still frame: ``CustomEmojiCache/documents(ids:now:)`` batches its
+requests, shares one fetch between concurrent callers, and remembers IDs Telegram did
+not return for a bounded time; ``CustomEmojiCache/invalidate(id:)`` forgets one after
+a download meets a ``StaleFileReference``.
 
 - ``StickerSetCache``
 - ``CustomEmojiCache``
