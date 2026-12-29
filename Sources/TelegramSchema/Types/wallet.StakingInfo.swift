@@ -11,8 +11,8 @@ import MTProtoBaseSchema
 
 extension TL {
 
-  /// TL: `walletStakingInfo#77f36bf3 flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo`
-  @TLObject(id: 0x77f36bf3)
+  /// TL: `walletStakingInfo#d90a0d4a flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int daily_profit:flags.2?long monthly_profit:flags.3?long earned_total:flags.4?long = wallet.StakingInfo`
+  @TLObject(id: 0xd90a0d4a)
   @TLFlagsEquatable
   public struct WalletStakingInfo: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
@@ -23,5 +23,8 @@ extension TL {
     public var available: Int64
     public var pendingTon: Int64
     public var roundClosesAt: Int32
+    @TLConditional("flags", bit: 2) public var dailyProfit: Int64? = nil
+    @TLConditional("flags", bit: 3) public var monthlyProfit: Int64? = nil
+    @TLConditional("flags", bit: 4) public var earnedTotal: Int64? = nil
   }
 }

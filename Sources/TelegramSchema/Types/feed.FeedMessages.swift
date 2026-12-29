@@ -14,22 +14,24 @@ extension TL.Feed {
   /// The TL type `feed.FeedMessages` (2 constructors).
   @TLType
   public indirect enum FeedMessagesType: Equatable, Sendable {
-    /// `feed.feedMessagesNotModified#db1a3503 = feed.FeedMessages`
+    /// `feed.feedMessagesNotModified#c7a196e2 settings:FeedSettings = feed.FeedMessages`
     case feedMessagesNotModified(TL.Feed.FeedMessagesNotModified)
-    /// `feed.feedMessages#dcf754b9 flags:# max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages`
+    /// `feed.feedMessages#b5704d14 flags:# settings:FeedSettings max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages`
     case feedMessages(TL.Feed.FeedMessages)
   }
 
-  /// TL: `feed.feedMessagesNotModified#db1a3503 = feed.FeedMessages`
-  @TLObject(id: 0xdb1a3503)
+  /// TL: `feed.feedMessagesNotModified#c7a196e2 settings:FeedSettings = feed.FeedMessages`
+  @TLObject(id: 0xc7a196e2)
   public struct FeedMessagesNotModified: Equatable, Sendable {
+    public var settings: TL.FeedSettings
   }
 
-  /// TL: `feed.feedMessages#dcf754b9 flags:# max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages`
-  @TLObject(id: 0xdcf754b9)
+  /// TL: `feed.feedMessages#b5704d14 flags:# settings:FeedSettings max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages`
+  @TLObject(id: 0xb5704d14)
   @TLFlagsEquatable
   public struct FeedMessages: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
+    public var settings: TL.FeedSettings
     @TLConditional("flags", bit: 0) public var maxPosition: TL.FeedPosition? = nil
     @TLConditional("flags", bit: 1) public var minPosition: TL.FeedPosition? = nil
     @TLConditional("flags", bit: 2) public var readMaxPosition: TL.FeedPosition? = nil

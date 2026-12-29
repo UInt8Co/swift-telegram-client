@@ -12,8 +12,8 @@ import MTProtoBaseSchema
 
 extension TL.Feed {
 
-  /// TL: `feed.getFeed#7e76d7d3 flags:# offset_to_max_read:flags.3?true filter_id:int offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages`
-  @TLObject(id: 0x7e76d7d3, returning: TL.Feed.FeedMessagesType.self)
+  /// TL: `feed.getFeed#9be28f71 flags:# offset_to_max_read:flags.3?true filter_id:int settings:flags.4?FeedSourcesSettings offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages`
+  @TLObject(id: 0x9be28f71, returning: TL.Feed.FeedMessagesType.self)
   @TLFlagsEquatable
   public struct GetFeed: Equatable, Sendable {
     public static var tlMethodName: String {
@@ -22,6 +22,7 @@ extension TL.Feed {
     @TLFlags public var flags: UInt32 = 0
     @TLConditional("flags", bit: 3) public var offsetToMaxRead: Bool = false
     public var filterId: Int32
+    @TLConditional("flags", bit: 4) public var settings: TL.FeedSourcesSettings? = nil
     @TLConditional("flags", bit: 0) public var offsetPosition: TL.FeedPosition? = nil
     public var addOffset: Int32
     public var limit: Int32

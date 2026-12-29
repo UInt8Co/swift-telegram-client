@@ -51,7 +51,7 @@ import Testing
                   TL.MessageActionGramTransfer.tlConstructorID, TL.Messages.ForumTopics.tlConstructorID,
                   TL.PeerSettings.tlConstructorID, TL.StarGiftUnique.tlConstructorID, TL.UpdateChannelTooLong.tlConstructorID,
                   TL.Updates.ChannelDifference.tlConstructorID, TL.Updates.ChannelDifferenceTooLong.tlConstructorID,
-                  TL.Messages.SponsoredMessages.tlConstructorID]
+                  TL.Messages.SponsoredMessages.tlConstructorID, TL.WalletStakingInfo.tlConstructorID]
     #expect(Set(TLArchive.legacyConstructors.values) == current)
     #expect(Set(TLArchive.legacyConstructors.keys).isDisjoint(with: current))
   }
@@ -101,6 +101,17 @@ import Testing
       old: 0xb90c_2afd)
     try check(TL.Messages.SponsoredMessages(messages: [], chats: [], users: []),
       old: 0xffda_656d)
+  }
+
+  @Test func allShippedLayer236LayoutsDecode() throws {
+    func check<T: TLEncodable & TLDecodable & Equatable>(_ value: T, old: UInt32) throws {
+      let bytes = try Self.legacy(value.tlSerialized(), part: value, constructor: old)
+      #expect(throws: TLError.self) { try T(tlData: bytes) }
+      #expect(try TLArchive.decode(T.self, from: bytes) == value)
+    }
+    try check(TL.UpdateChannelTooLong(channelId: 7, pts: 100), old: 0x0f4e_4e5a)
+    try check(TL.WalletStakingInfo(apr: 4.5, staked: 1, available: 2, pendingTon: 3, roundClosesAt: 4),
+      old: 0x77f3_6bf3)
   }
 
   @Test func fixedHistoricalReplyHeaderBytesDecode() throws {

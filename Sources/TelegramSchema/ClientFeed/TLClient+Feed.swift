@@ -23,9 +23,9 @@ extension TLClient {
     public init(client: TLClient) {
       self.client = client
     }
-    /// TL: `feed.getFeed#7e76d7d3 flags:# offset_to_max_read:flags.3?true filter_id:int offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages`
-    public func getFeed(offsetToMaxRead: Bool = false, filterId: Int32, offsetPosition: TL.FeedPosition? = nil, addOffset: Int32, limit: Int32, maxPosition: TL.FeedPosition? = nil, minPosition: TL.FeedPosition? = nil, hash: Int64) async throws -> TL.Feed.FeedMessagesType {
-      try await client.invoke(TL.Feed.GetFeed(offsetToMaxRead: offsetToMaxRead, filterId: filterId, offsetPosition: offsetPosition, addOffset: addOffset, limit: limit, maxPosition: maxPosition, minPosition: minPosition, hash: hash))
+    /// TL: `feed.getFeed#9be28f71 flags:# offset_to_max_read:flags.3?true filter_id:int settings:flags.4?FeedSourcesSettings offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages`
+    public func getFeed(offsetToMaxRead: Bool = false, filterId: Int32, settings: TL.FeedSourcesSettings? = nil, offsetPosition: TL.FeedPosition? = nil, addOffset: Int32, limit: Int32, maxPosition: TL.FeedPosition? = nil, minPosition: TL.FeedPosition? = nil, hash: Int64) async throws -> TL.Feed.FeedMessagesType {
+      try await client.invoke(TL.Feed.GetFeed(offsetToMaxRead: offsetToMaxRead, filterId: filterId, settings: settings, offsetPosition: offsetPosition, addOffset: addOffset, limit: limit, maxPosition: maxPosition, minPosition: minPosition, hash: hash))
     }
     /// TL: `feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates`
     public func readFeed(filterId: Int32, maxPosition: TL.FeedPosition) async throws -> TL.UpdatesType {
@@ -54,6 +54,34 @@ extension TLClient {
     /// TL: `feed.getSponsoredMessages#87af16d4 flags:# for_you:flags.0?true = messages.SponsoredMessages`
     public func getSponsoredMessages(forYou: Bool = false) async throws -> TL.Messages.SponsoredMessagesType {
       try await client.invoke(TL.Feed.GetSponsoredMessages(forYou: forYou))
+    }
+    /// TL: `feed.getSettings#c840bdc7 = FeedSettings`
+    public func getSettings() async throws -> TL.FeedSettings {
+      try await client.invoke(TL.Feed.GetSettings())
+    }
+    /// TL: `feed.setSelectedTab#fc22dbd8 open_added:Bool = FeedSettings`
+    public func setSelectedTab(openAdded: Bool) async throws -> TL.FeedSettings {
+      try await client.invoke(TL.Feed.SetSelectedTab(openAdded: openAdded))
+    }
+    /// TL: `feed.setExpandedView#d09bf9b7 expanded_view:Bool = FeedSettings`
+    public func setExpandedView(expandedView: Bool) async throws -> TL.FeedSettings {
+      try await client.invoke(TL.Feed.SetExpandedView(expandedView: expandedView))
+    }
+    /// TL: `feed.setForYouSettings#de270467 flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string> = FeedSettings`
+    public func setForYouSettings(translateToLang: String? = nil, doNotTranslateLangs: [String]? = nil) async throws -> TL.FeedSettings {
+      try await client.invoke(TL.Feed.SetForYouSettings(translateToLang: translateToLang, doNotTranslateLangs: doNotTranslateLangs))
+    }
+    /// TL: `feed.translatePosts#e6d7795e posts:Vector<InputFeedPost> to_lang:string = messages.TranslatedText`
+    public func translatePosts(posts: [TL.InputFeedPostType], toLang: String) async throws -> TL.Messages.TranslateResult {
+      try await client.invoke(TL.Feed.TranslatePosts(posts: posts, toLang: toLang))
+    }
+    /// TL: `feed.getHiddenChannels#ed7bf82b flags:# query:flags.0?string offset:string limit:int = feed.HiddenChannels`
+    public func getHiddenChannels(query: String? = nil, offset: String, limit: Int32) async throws -> TL.Feed.HiddenChannels {
+      try await client.invoke(TL.Feed.GetHiddenChannels(query: query, offset: offset, limit: limit))
+    }
+    /// TL: `feed.setChannelHidden#1e9646f1 channel:InputChannel hidden:Bool = Bool`
+    public func setChannelHidden(channel: TL.InputChannelType, hidden: Bool) async throws -> Bool {
+      try await client.invoke(TL.Feed.SetChannelHidden(channel: channel, hidden: hidden))
     }
   }
 }

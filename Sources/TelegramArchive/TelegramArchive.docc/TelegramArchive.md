@@ -49,7 +49,11 @@ changes their layout, so layer-233 bytes holding them do not decode. Layer 236
 retains the earlier compatible entries (updating `userFull` to its layer-236
 constructor) and adds layer-234 substitutions for `userFull` and
 `messages.sponsoredMessages`; its `inputMessageReadMetric` gained a flags word,
-so layer-234 bytes holding it do not decode.
+so layer-234 bytes holding it do not decode. Layer 238 retains the earlier
+compatible entries (updating `updateChannelTooLong` to its layer-238
+constructor) and adds layer-236 substitutions for `updateChannelTooLong` and
+`walletStakingInfo`; its `feed.feedMessages` and `feed.feedMessagesNotModified`
+gained required settings, so layer-236 bytes holding them do not decode.
 Only words rejected by the TL reader as constructors are substituted; matching
 integer values inside ordinary fields are unchanged. The original bytes are
 never rewritten. Unknown layouts still throw; this is not a general decoder

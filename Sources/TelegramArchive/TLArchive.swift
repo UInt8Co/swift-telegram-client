@@ -55,11 +55,13 @@ public enum TLArchive {
     0x3676_17d3: 0xa9ce_6e95, // messages.forumTopics, layer 233
     0xf477_41f7: 0x2441_c84b, // peerSettings, layer 233
     0x85f0_a9cd: 0x8721_4192, // starGiftUnique, layer 233
-    0x108d_941f: 0x0f4e_4e5a, // updateChannelTooLong, layer 233
+    0x108d_941f: 0x9792_6e24, // updateChannelTooLong, layer 233
     0x2064_674e: 0xd29d_e13d, // updates.channelDifference, layer 233
     0xa4bc_c6fe: 0x15b3_7781, // updates.channelDifferenceTooLong, layer 233
     0xb90c_2afd: 0x12c7_74ad, // userFull, layer 234
     0xffda_656d: 0x9aa4_ce9f, // messages.sponsoredMessages, layer 234
+    0x0f4e_4e5a: 0x9792_6e24, // updateChannelTooLong, layer 236
+    0x77f3_6bf3: 0xd90a_0d4a, // walletStakingInfo, layer 236
   ]
 
   /// Decodes retained boxed TL, which may predate the current layer. The

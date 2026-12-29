@@ -11,7 +11,7 @@ import MTProtoBaseSchema
 
 extension TL {
 
-  /// The TL type `Update` (180 constructors).
+  /// The TL type `Update` (182 constructors).
   @TLType
   public indirect enum UpdateType: Equatable, Sendable {
     /// `updateNewMessage#1f2b0afd message:Message pts:int pts_count:int = Update`
@@ -62,7 +62,7 @@ extension TL {
     case updateWebPage(TL.UpdateWebPage)
     /// `updateReadMessagesContents#f8227181 flags:# messages:Vector<int> pts:int pts_count:int date:flags.0?int = Update`
     case updateReadMessagesContents(TL.UpdateReadMessagesContents)
-    /// `updateChannelTooLong#0f4e4e5a flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int = Update`
+    /// `updateChannelTooLong#97926e24 flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int last_message:flags.2?Message = Update`
     case updateChannelTooLong(TL.UpdateChannelTooLong)
     /// `updateChannel#635b4c09 channel_id:long = Update`
     case updateChannel(TL.UpdateChannel)
@@ -374,6 +374,10 @@ extension TL {
     case updateBotProfileWidget(TL.UpdateBotProfileWidget)
     /// `updateReadFeed#74585fb1 flags:# filter_id:int max_position:FeedPosition unread_count:flags.0?int unread_muted_count:flags.0?int = Update`
     case updateReadFeed(TL.UpdateReadFeed)
+    /// `updateSimBindState#c5adbac5 state:account.SimBindState = Update`
+    case updateSimBindState(TL.UpdateSimBindState)
+    /// `updateForYouSettings#b61725ae settings:FeedSettings = Update`
+    case updateForYouSettings(TL.UpdateForYouSettings)
   }
 
   /// TL: `updateNewMessage#1f2b0afd message:Message pts:int pts_count:int = Update`
@@ -580,8 +584,8 @@ extension TL {
     @TLConditional("flags", bit: 0) public var date: Int32? = nil
   }
 
-  /// TL: `updateChannelTooLong#0f4e4e5a flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int = Update`
-  @TLObject(id: 0x0f4e4e5a)
+  /// TL: `updateChannelTooLong#97926e24 flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int last_message:flags.2?Message = Update`
+  @TLObject(id: 0x97926e24)
   @TLFlagsEquatable
   public struct UpdateChannelTooLong: Equatable, Sendable {
     @TLFlags public var flags: UInt32 = 0
@@ -589,6 +593,7 @@ extension TL {
     @TLConditional("flags", bit: 0) public var pts: Int32? = nil
     @TLConditional("flags", bit: 1) public var lastMsgId: Int32? = nil
     @TLConditional("flags", bit: 1) public var lastMsgDate: Int32? = nil
+    @TLConditional("flags", bit: 2) public var lastMessage: TL.MessageType? = nil
   }
 
   /// TL: `updateChannel#635b4c09 channel_id:long = Update`
@@ -1909,5 +1914,17 @@ extension TL {
     public var maxPosition: TL.FeedPosition
     @TLConditional("flags", bit: 0) public var unreadCount: Int32? = nil
     @TLConditional("flags", bit: 0) public var unreadMutedCount: Int32? = nil
+  }
+
+  /// TL: `updateSimBindState#c5adbac5 state:account.SimBindState = Update`
+  @TLObject(id: 0xc5adbac5)
+  public struct UpdateSimBindState: Equatable, Sendable {
+    public var state: TL.Account.SimBindState
+  }
+
+  /// TL: `updateForYouSettings#b61725ae settings:FeedSettings = Update`
+  @TLObject(id: 0xb61725ae)
+  public struct UpdateForYouSettings: Equatable, Sendable {
+    public var settings: TL.FeedSettings
   }
 }

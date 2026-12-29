@@ -535,5 +535,9 @@ extension TLClient {
     public func deleteWebBrowserSettingsExceptions() async throws -> TL.Account.WebBrowserSettingsType {
       try await client.invoke(TL.Account.DeleteWebBrowserSettingsExceptions())
     }
+    /// TL: `account.reportSimBindDiagnostics#012573e2 events:Vector<InputSimBindDiagnosticEvent> = Updates`
+    public func reportSimBindDiagnostics(events: [TL.InputSimBindDiagnosticEvent]) async throws -> TL.UpdatesType {
+      try await client.invoke(TL.Account.ReportSimBindDiagnostics(events: events))
+    }
   }
 }

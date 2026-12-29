@@ -7137,7 +7137,7 @@
    "type": "Update"
   },
   {
-   "id": "256790106",
+   "id": "-1752011228",
    "predicate": "updateChannelTooLong",
    "params": [
     {
@@ -7159,6 +7159,10 @@
     {
      "name": "last_msg_date",
      "type": "flags.1?int"
+    },
+    {
+     "name": "last_message",
+     "type": "flags.2?Message"
     }
    ],
    "type": "Update"
@@ -10182,6 +10186,28 @@
     {
      "name": "unread_muted_count",
      "type": "flags.0?int"
+    }
+   ],
+   "type": "Update"
+  },
+  {
+   "id": "-978470203",
+   "predicate": "updateSimBindState",
+   "params": [
+    {
+     "name": "state",
+     "type": "account.SimBindState"
+    }
+   ],
+   "type": "Update"
+  },
+  {
+   "id": "-1239997010",
+   "predicate": "updateForYouSettings",
+   "params": [
+    {
+     "name": "settings",
+     "type": "FeedSettings"
     }
    ],
    "type": "Update"
@@ -36186,18 +36212,27 @@
    "type": "FeedPosition"
   },
   {
-   "id": "-619039485",
+   "id": "-945711390",
    "predicate": "feed.feedMessagesNotModified",
-   "params": [],
+   "params": [
+    {
+     "name": "settings",
+     "type": "FeedSettings"
+    }
+   ],
    "type": "feed.FeedMessages"
   },
   {
-   "id": "-587770695",
+   "id": "-1250931436",
    "predicate": "feed.feedMessages",
    "params": [
     {
      "name": "flags",
      "type": "#"
+    },
+    {
+     "name": "settings",
+     "type": "FeedSettings"
     },
     {
      "name": "max_position",
@@ -36400,7 +36435,7 @@
    "type": "VoipModel"
   },
   {
-   "id": "2012441587",
+   "id": "-653652662",
    "predicate": "walletStakingInfo",
    "params": [
     {
@@ -36434,6 +36469,18 @@
     {
      "name": "round_closes_at",
      "type": "int"
+    },
+    {
+     "name": "daily_profit",
+     "type": "flags.2?long"
+    },
+    {
+     "name": "monthly_profit",
+     "type": "flags.3?long"
+    },
+    {
+     "name": "earned_total",
+     "type": "flags.4?long"
     }
    ],
    "type": "wallet.StakingInfo"
@@ -36474,6 +36521,308 @@
    "predicate": "walletStakingActionWithdrawPending",
    "params": [],
    "type": "WalletStakingAction"
+  },
+  {
+   "id": "-1435250689",
+   "predicate": "inputSimInfo",
+   "params": [
+    {
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "name": "ambiguous",
+     "type": "flags.1?true"
+    },
+    {
+     "name": "subscription_id",
+     "type": "flags.0?int"
+    },
+    {
+     "name": "carrier",
+     "type": "flags.2?string"
+    },
+    {
+     "name": "ios_token",
+     "type": "flags.3?string"
+    }
+   ],
+   "type": "InputSimInfo"
+  },
+  {
+   "id": "619505180",
+   "predicate": "inputSimBindDiagnosticSubscription",
+   "params": [
+    {
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "name": "subscription_id",
+     "type": "int"
+    },
+    {
+     "name": "slot_index",
+     "type": "flags.0?int"
+    },
+    {
+     "name": "sim_state",
+     "type": "flags.1?int"
+    },
+    {
+     "name": "home_mcc_mnc",
+     "type": "flags.2?string"
+    }
+   ],
+   "type": "InputSimBindDiagnosticSubscription"
+  },
+  {
+   "id": "-900221194",
+   "predicate": "inputSimBindDiagnosticEvent",
+   "params": [
+    {
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "name": "sim_present",
+     "type": "flags.11?true"
+    },
+    {
+     "name": "sim_changed",
+     "type": "flags.12?true"
+    },
+    {
+     "name": "event_id",
+     "type": "string"
+    },
+    {
+     "name": "correlation_id",
+     "type": "flags.14?string"
+    },
+    {
+     "name": "trigger",
+     "type": "string"
+    },
+    {
+     "name": "network",
+     "type": "string"
+    },
+    {
+     "name": "client_date",
+     "type": "int"
+    },
+    {
+     "name": "subscriptions",
+     "type": "flags.0?Vector<InputSimBindDiagnosticSubscription>"
+    },
+    {
+     "name": "active_subscription_count",
+     "type": "flags.1?int"
+    },
+    {
+     "name": "background_seconds",
+     "type": "flags.2?int"
+    },
+    {
+     "name": "check_duration_ms",
+     "type": "flags.3?int"
+    },
+    {
+     "name": "reason",
+     "type": "flags.4?string"
+    },
+    {
+     "name": "ui_event",
+     "type": "flags.5?string"
+    },
+    {
+     "name": "local_bound_subscription_id",
+     "type": "flags.6?int"
+    },
+    {
+     "name": "code_entry",
+     "type": "flags.7?string"
+    },
+    {
+     "name": "retriever_result",
+     "type": "flags.8?string"
+    },
+    {
+     "name": "retriever_error",
+     "type": "flags.15?string"
+    },
+    {
+     "name": "cached_state_age_seconds",
+     "type": "flags.9?int"
+    },
+    {
+     "name": "last_server_outcome",
+     "type": "flags.10?string"
+    },
+    {
+     "name": "sim",
+     "type": "flags.13?InputSimInfo"
+    }
+   ],
+   "type": "InputSimBindDiagnosticEvent"
+  },
+  {
+   "id": "245892240",
+   "predicate": "account.simBindState",
+   "params": [
+    {
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "name": "bound",
+     "type": "flags.0?true"
+    },
+    {
+     "name": "primary",
+     "type": "flags.1?true"
+    },
+    {
+     "name": "weak",
+     "type": "flags.2?true"
+    },
+    {
+     "name": "required",
+     "type": "flags.4?true"
+    },
+    {
+     "name": "restricted",
+     "type": "flags.5?true"
+    },
+    {
+     "name": "until_date",
+     "type": "flags.3?int"
+    }
+   ],
+   "type": "account.SimBindState"
+  },
+  {
+   "id": "333913276",
+   "predicate": "feedSourcesSettings",
+   "params": [
+    {
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "name": "exclude_archive",
+     "type": "flags.0?true"
+    },
+    {
+     "name": "filter_ids",
+     "type": "flags.1?Vector<int>"
+    }
+   ],
+   "type": "FeedSourcesSettings"
+  },
+  {
+   "id": "1913803262",
+   "predicate": "feedSettings",
+   "params": [
+    {
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "name": "exclude_archive",
+     "type": "flags.0?true"
+    },
+    {
+     "name": "open_added",
+     "type": "flags.1?true"
+    },
+    {
+     "name": "expanded_view",
+     "type": "flags.4?true"
+    },
+    {
+     "name": "filter_ids",
+     "type": "Vector<int>"
+    },
+    {
+     "name": "for_you_translate_to_lang",
+     "type": "flags.2?string"
+    },
+    {
+     "name": "for_you_do_not_translate_langs",
+     "type": "flags.3?Vector<string>"
+    }
+   ],
+   "type": "FeedSettings"
+  },
+  {
+   "id": "-2046282663",
+   "predicate": "inputFeedPost",
+   "params": [
+    {
+     "name": "peer",
+     "type": "InputPeer"
+    },
+    {
+     "name": "msg_id",
+     "type": "int"
+    }
+   ],
+   "type": "InputFeedPost"
+  },
+  {
+   "id": "-339947570",
+   "predicate": "inputFeedPostText",
+   "params": [
+    {
+     "name": "text",
+     "type": "TextWithEntities"
+    }
+   ],
+   "type": "InputFeedPost"
+  },
+  {
+   "id": "-1310347068",
+   "predicate": "feed.hiddenChannel",
+   "params": [
+    {
+     "name": "peer",
+     "type": "Peer"
+    },
+    {
+     "name": "hidden_at",
+     "type": "int"
+    }
+   ],
+   "type": "feed.HiddenChannel"
+  },
+  {
+   "id": "173820154",
+   "predicate": "feed.hiddenChannels",
+   "params": [
+    {
+     "name": "count",
+     "type": "int"
+    },
+    {
+     "name": "items",
+     "type": "Vector<feed.HiddenChannel>"
+    },
+    {
+     "name": "chats",
+     "type": "Vector<Chat>"
+    },
+    {
+     "name": "users",
+     "type": "Vector<User>"
+    },
+    {
+     "name": "next_offset",
+     "type": "string"
+    }
+   ],
+   "type": "feed.HiddenChannels"
   }
  ],
  "methods": [
@@ -38979,6 +39328,17 @@
    "method": "account.deleteWebBrowserSettingsExceptions",
    "params": [],
    "type": "account.WebBrowserSettings"
+  },
+  {
+   "id": "19231714",
+   "method": "account.reportSimBindDiagnostics",
+   "params": [
+    {
+     "name": "events",
+     "type": "Vector<InputSimBindDiagnosticEvent>"
+    }
+   ],
+   "type": "Updates"
   },
   {
    "id": "227648840",
@@ -52994,7 +53354,7 @@
    "type": "wallet.StakingPrepared"
   },
   {
-   "id": "2121717715",
+   "id": "-1679650959",
    "method": "feed.getFeed",
    "params": [
     {
@@ -53008,6 +53368,10 @@
     {
      "name": "filter_id",
      "type": "int"
+    },
+    {
+     "name": "settings",
+     "type": "flags.4?FeedSourcesSettings"
     },
     {
      "name": "offset_position",
@@ -53140,6 +53504,106 @@
     }
    ],
    "type": "messages.SponsoredMessages"
+  },
+  {
+   "id": "-935281209",
+   "method": "feed.getSettings",
+   "params": [],
+   "type": "FeedSettings"
+  },
+  {
+   "id": "-64824360",
+   "method": "feed.setSelectedTab",
+   "params": [
+    {
+     "name": "open_added",
+     "type": "Bool"
+    }
+   ],
+   "type": "FeedSettings"
+  },
+  {
+   "id": "-795084361",
+   "method": "feed.setExpandedView",
+   "params": [
+    {
+     "name": "expanded_view",
+     "type": "Bool"
+    }
+   ],
+   "type": "FeedSettings"
+  },
+  {
+   "id": "-567868313",
+   "method": "feed.setForYouSettings",
+   "params": [
+    {
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "name": "translate_to_lang",
+     "type": "flags.0?string"
+    },
+    {
+     "name": "do_not_translate_langs",
+     "type": "flags.1?Vector<string>"
+    }
+   ],
+   "type": "FeedSettings"
+  },
+  {
+   "id": "-422086306",
+   "method": "feed.translatePosts",
+   "params": [
+    {
+     "name": "posts",
+     "type": "Vector<InputFeedPost>"
+    },
+    {
+     "name": "to_lang",
+     "type": "string"
+    }
+   ],
+   "type": "messages.TranslatedText"
+  },
+  {
+   "id": "-310642645",
+   "method": "feed.getHiddenChannels",
+   "params": [
+    {
+     "name": "flags",
+     "type": "#"
+    },
+    {
+     "name": "query",
+     "type": "flags.0?string"
+    },
+    {
+     "name": "offset",
+     "type": "string"
+    },
+    {
+     "name": "limit",
+     "type": "int"
+    }
+   ],
+   "type": "feed.HiddenChannels"
+  },
+  {
+   "id": "513165041",
+   "method": "feed.setChannelHidden",
+   "params": [
+    {
+     "name": "channel",
+     "type": "InputChannel"
+    },
+    {
+     "name": "hidden",
+     "type": "Bool"
+    }
+   ],
+   "type": "Bool"
   }
  ]
 }

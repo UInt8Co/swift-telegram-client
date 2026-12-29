@@ -373,6 +373,7 @@ extension TL.UpdateType: ReceivedPeerCarrying {
     case .updateChatUserTyping(let value): value.collectReceivedPeers(into: &peers)
     case .updateServiceNotification(let value): value.collectReceivedPeers(into: &peers)
     case .updateWebPage(let value): value.collectReceivedPeers(into: &peers)
+    case .updateChannelTooLong(let value): value.collectReceivedPeers(into: &peers)
     case .updateNewChannelMessage(let value): value.collectReceivedPeers(into: &peers)
     case .updateEditChannelMessage(let value): value.collectReceivedPeers(into: &peers)
     case .updateEditMessage(let value): value.collectReceivedPeers(into: &peers)
@@ -429,6 +430,13 @@ extension TL.UpdateServiceNotification: ReceivedPeerCarrying {
 extension TL.UpdateWebPage: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
     self.webpage.collectReceivedPeers(into: &peers)
+  }
+}
+
+/// `updateChannelTooLong`
+extension TL.UpdateChannelTooLong: ReceivedPeerCarrying {
+  func collectReceivedPeers(into peers: inout ReceivedPeerList) {
+    self.lastMessage.collectReceivedPeers(into: &peers)
   }
 }
 
@@ -2475,6 +2483,14 @@ extension TL.FeedItemMessageGroup: ReceivedPeerCarrying {
 extension TL.Feed.ForYouFeed: ReceivedPeerCarrying {
   func collectReceivedPeers(into peers: inout ReceivedPeerList) {
     self.items.collectReceivedPeers(into: &peers)
+    self.chats.collectReceivedPeers(into: &peers)
+    self.users.collectReceivedPeers(into: &peers)
+  }
+}
+
+/// `feed.hiddenChannels`
+extension TL.Feed.HiddenChannels: ReceivedPeerCarrying {
+  func collectReceivedPeers(into peers: inout ReceivedPeerList) {
     self.chats.collectReceivedPeers(into: &peers)
     self.users.collectReceivedPeers(into: &peers)
   }
